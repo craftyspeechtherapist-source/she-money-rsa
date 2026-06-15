@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>She Money RSA — Business Automation & Mentorship for Women</title>
+  <meta name="description" content="She Money RSA empowers women entrepreneurs in healthcare and e-commerce with 1-on-1 mentorship, AI automation, and business growth strategies in South Africa." />
+  <meta property="og:title" content="She Money RSA" />
+  <meta property="og:description" content="Business coaching, automation & financial empowerment for South African women in healthcare and e-commerce." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&q=80" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/email-capture.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="assets/main.js" defer></script>
+  <script src="assets/email-capture.js" defer></script>
+  <style>
+    /* page-specific tweaks */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-img-wrap {
+      position: relative; border-radius: 24px; overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+    .about-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .about-img-badge {
+      position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+      padding: 1.25rem 1.5rem; border-radius: 14px;
+      background: rgba(26,8,16,.88); backdrop-filter: blur(12px);
+      border: 1px solid rgba(196,133,122,.3);
+    }
+    .about-img-badge p { font-size: .85rem; color: rgba(245,235,232,.7); }
+    .about-img-badge strong { color: var(--gold); font-family: 'Plus Jakarta Sans', sans-serif; }
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+  </style>
+</head>
+<body class="grid-bg">
+
+<!-- Mobile Nav Overlay -->
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <button class="mobile-nav-close" aria-label="Close menu">✕</button>
+  <a href="#services">Services</a>
+  <a href="#about">About</a>
+  <a href="#process">How It Works</a>
+  <a href="#services">Pricing</a>
+  <a href="freebie.html">Free Guide</a>
+  <a href="#contact" class="btn-gold" style="font-size:1rem">Book a Call</a>
+</nav>
+
+<!-- Navbar -->
+<header class="navbar" role="banner">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">She Money <em>RSA</em></a>
+    <ul class="nav-links" role="list">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="#services">Pricing</a></li>
+      <li><a href="freebie.html">Free Guide</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="https://wa.me/27621624345?text=Hi%2C%20I%20found%20you%20on%20social%20media%20and%20I%27d%20love%20to%20book%20a%20consultation." class="btn-gold" target="_blank" rel="noopener">Book a Call</a>
+      <button class="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="coins-canvas" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Now accepting new clients for 2026
+    </div>
+    <h1>
+      Build a Business<br>
+      That Works <em>While You Sleep</em>
+    </h1>
+    <p>
+      She Money RSA helps women in healthcare and e-commerce
+      automate their operations, scale their revenue,
+      and achieve financial freedom — through powerful
+      1-on-1 mentorship and AI-driven systems.
+    </p>
+    <div class="hero-btns">
+      <a href="https://wa.me/27621624345?text=Hi%2C%20I%27d%20love%20to%20book%20a%20free%20discovery%20call!" class="btn-gold" target="_blank" rel="noopener">
+        💬 Book a Free Discovery Call
+      </a>
+      <a href="freebie.html" class="btn-outline">Grab Free AI Guide →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-count="120" data-suffix="+">0+</div>
+        <div class="hero-stat-label">Women Mentored</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-count="95" data-suffix="%">0%</div>
+        <div class="hero-stat-label">Client Satisfaction</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-count="3" data-suffix="x">0x</div>
+        <div class="hero-stat-label">Average Revenue Growth</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOCIAL PROOF STRIP ── -->
+<section style="padding:2rem 1.5rem; border-top:1px solid rgba(196,133,122,.1); border-bottom:1px solid rgba(196,133,122,.1);">
+  <div class="container" style="display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap;color:rgba(245,235,232,.45);font-size:.85rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;">
+    <span>Healthcare Automation</span>
+    <span style="color:rgba(196,133,122,.3)">✦</span>
+    <span>E-commerce Growth</span>
+    <span style="color:rgba(196,133,122,.3)">✦</span>
+    <span>AI Integration</span>
+    <span style="color:rgba(196,133,122,.3)">✦</span>
+    <span>Business Mentorship</span>
+    <span style="color:rgba(196,133,122,.3)">✦</span>
+    <span>Revenue Scaling</span>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img
+          src="https://images.unsplash.com/photo-1551836022-8b2858c9c69b?w=800&q=80"
+          alt="She Money RSA founder — confident South African businesswoman"
+          loading="lazy"
+        />
+        <div class="about-img-badge">
+          <p>📍 Based in South Africa — serving clients nationwide</p>
+          <strong>Certified Business Automation Specialist</strong>
+        </div>
+      </div>
+      <div>
+        <span class="section-label reveal">About She Money RSA</span>
+        <h2 class="section-title reveal reveal-delay-1">
+          I Help Women <em>Stop Trading Time</em><br>for Money
+        </h2>
+        <div class="gold-divider reveal reveal-delay-2"></div>
+        <p class="reveal reveal-delay-2" style="color:rgba(245,235,232,.75);line-height:1.8;margin-bottom:1.25rem;">
+          She Money RSA was born from a simple truth: women in healthcare and e-commerce
+          are working harder than ever — but not smarter. As a business automation specialist
+          and 1-on-1 mentor, I help you implement the exact systems that free your time,
+          multiply your revenue, and position your brand as the go-to authority.
+        </p>
+        <p class="reveal reveal-delay-3" style="color:rgba(245,235,232,.75);line-height:1.8;margin-bottom:2rem;">
+          Whether you're a healthcare practitioner drowning in admin or an online store owner
+          wanting to scale beyond your own capacity — I build custom automation strategies
+          using AI tools that do the heavy lifting for you.
+        </p>
+        <div style="display:flex;gap:2rem;flex-wrap:wrap;" class="reveal reveal-delay-4">
+          <div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.6rem;font-weight:800;color:var(--gold);">R0 wasted</div>
+            <div style="font-size:.85rem;color:rgba(245,235,232,.55);">on tools that don't convert</div>
+          </div>
+          <div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.6rem;font-weight:800;color:var(--gold);">1-on-1</div>
+            <div style="font-size:.85rem;color:rgba(245,235,232,.55);">tailored to YOUR business</div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;" class="reveal reveal-delay-4">
+          <a href="#contact" class="btn-gold">Work With Me →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section class="section" id="services" style="background:rgba(255,255,255,.01);">
+  <div class="container">
+    <div style="text-align:center;max-width:640px;margin:0 auto 3.5rem;">
+      <span class="section-label reveal">What I Offer</span>
+      <h2 class="section-title reveal reveal-delay-1">
+        Services Built for <em>Real Results</em>
+      </h2>
+      <p class="section-sub reveal reveal-delay-2" style="margin:0 auto;">
+        Every service is delivered through personalised 1-on-1 sessions. No generic advice — just strategies that fit your exact business.
+      </p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-icon">🏥</div>
+        <h3>Healthcare Practice Automation</h3>
+        <p>Automate patient intake, appointment reminders, follow-ups, billing workflows, and social media — so you can focus on care, not admin.</p>
+        <div class="service-price">From R6,500 <span>/ project</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛒</div>
+        <h3>E-commerce Growth System</h3>
+        <p>Build automated funnels, cart recovery sequences, email marketing flows, and inventory alerts that turn browsers into loyal buyers.</p>
+        <div class="service-price">From R5,500 <span>/ project</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <h3>AI Integration for Business</h3>
+        <p>Implement AI tools — chatbots, content generators, data dashboards — custom-configured for your niche. No tech background needed.</p>
+        <div class="service-price">From R4,500 <span>/ project</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <h3>1-on-1 Business Mentorship</h3>
+        <p>Weekly strategy sessions focused on your goals: pricing, offers, positioning, social media, and building a business that scales.</p>
+        <div class="service-price">R1,200 <span>/ session</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💡</div>
+        <h3>Business Strategy Intensive (VIP Day)</h3>
+        <p>A full-day private session where we map your entire business system — strategy, automation, offers, and a 90-day execution plan.</p>
+        <div class="service-price">R9,500 <span>/ day</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Monthly Growth Retainer</h3>
+        <p>Ongoing monthly support: 4 mentorship sessions, monthly strategy review, access to my AI toolkit, and priority WhatsApp support.</p>
+        <div class="service-price">R3,800 <span>/ month</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+      <a href="services.html" class="btn-outline">View Full Pricing & Packages →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUST STATS ── -->
+<section class="section" style="padding:4rem 1.5rem;">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-card reveal">
+        <div class="trust-num" data-count="120" data-suffix="+">0+</div>
+        <div class="trust-label">Women Businesses Transformed</div>
+      </div>
+      <div class="trust-card reveal reveal-delay-1">
+        <div class="trust-num" data-count="5" data-suffix=" Years">0</div>
+        <div class="trust-label">In Business Automation</div>
+      </div>
+      <div class="trust-card reveal reveal-delay-2">
+        <div class="trust-num" data-count="2" data-suffix=" Sectors">0</div>
+        <div class="trust-label">Healthcare & E-commerce</div>
+      </div>
+      <div class="trust-card reveal reveal-delay-3">
+        <div class="trust-num" data-count="95" data-suffix="%">0%</div>
+        <div class="trust-label">Repeat Client Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section class="section" id="process" style="background:rgba(255,255,255,.015);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;">
+      <div>
+        <span class="section-label reveal">How It Works</span>
+        <h2 class="section-title reveal reveal-delay-1">
+          From <em>Overwhelmed</em><br>to Automated in 4 Steps
+        </h2>
+        <div class="gold-divider reveal reveal-delay-2"></div>
+        <p class="section-sub reveal reveal-delay-2">
+          My process is designed to get you results fast — without overwhelming you with tech or jargon.
+        </p>
+        <div style="margin-top:2rem;" class="reveal reveal-delay-3">
+          <a href="https://wa.me/27621624345?text=Hi%2C%20I%27d%20love%20to%20book%20a%20free%20discovery%20call!" class="btn-wa" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Start My Free Discovery Call
+          </a>
+        </div>
+      </div>
+      <div class="process-steps reveal reveal-delay-1">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <div>
+            <h3>Free Discovery Call</h3>
+            <p>We jump on a free 30-min call to understand where your business is now, your bottlenecks, and what automation could save you 10+ hours a week.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <div>
+            <h3>Custom Strategy Plan</h3>
+            <p>I map out a tailored automation and growth plan specific to your niche — healthcare or e-commerce — with clear deliverables and timelines.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <div>
+            <h3>Implementation & Setup</h3>
+            <p>We build and activate your AI-powered systems together — from automated workflows to client follow-up sequences — step by step.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <div>
+            <h3>Ongoing Support & Scaling</h3>
+            <p>I stay in your corner with monthly check-ins, WhatsApp support, and strategy upgrades as your business grows.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FREEBIE CTA ── -->
+<section class="section" style="padding:5rem 1.5rem;background:linear-gradient(135deg,rgba(46,16,32,.95),rgba(26,8,16,1));">
+  <div class="container">
+    <div style="
+      max-width:760px;margin:0 auto;text-align:center;
+      padding:3.5rem;border-radius:28px;
+      background:linear-gradient(135deg,rgba(196,133,122,.1),rgba(168,104,94,.06));
+      border:1px solid rgba(196,133,122,.3);
+      position:relative;overflow:hidden;
+    ">
+      <div style="position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(196,133,122,.15),transparent);pointer-events:none;"></div>
+      <div style="font-size:2.5rem;margin-bottom:1rem;">🎁</div>
+      <span class="section-label">Free Resource</span>
+      <h2 class="section-title reveal" style="margin-top:.5rem;">
+        Grab Your Free <em>AI Starter Kit</em><br>for Women in Business
+      </h2>
+      <p class="section-sub reveal reveal-delay-1" style="margin:0 auto 2rem;color:rgba(245,235,232,.75);">
+        The exact AI tools and automation frameworks I use with my clients —
+        completely free. Includes templates, tool recommendations, and a
+        5-day action plan to start automating this week.
+      </p>
+      <div class="reveal reveal-delay-2">
+        <a href="freebie.html" class="btn-gold" style="font-size:1.05rem;padding:1rem 2.5rem;">
+          Download Free — No Email Needed →
+        </a>
+      </div>
+      <p style="margin-top:1rem;font-size:.8rem;color:rgba(245,235,232,.4);">
+        Instant access · 47 pages · PDF + Web version
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── EMAIL SUBSCRIBE BAR ── -->
+<section class="subscribe-bar">
+  <div class="subscribe-bar-inner container">
+    <div>
+      <h3>Join 500+ Women Getting Weekly Business Tips</h3>
+      <p>Free strategies, AI tool recommendations, and real client wins — delivered every Tuesday.</p>
+      <div class="sub-count-badge"><strong data-sub-count>0</strong> subscribers and growing 🚀</div>
+    </div>
+    <form class="subscribe-inline-form" data-email-form="footer" novalidate>
+      <input type="email" name="email" placeholder="your@email.com" required />
+      <button type="submit">Subscribe Free →</button>
+      <span data-feedback style="display:none;font-size:.82rem;position:absolute;margin-top:3.5rem;"></span>
+    </form>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto 3rem;">
+      <span class="section-label reveal">Client Love</span>
+      <h2 class="section-title reveal reveal-delay-1">
+        Real Women. <em>Real Results.</em>
+      </h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"She Money RSA completely changed how I run my physiotherapy practice. The patient intake automation alone saved me 15 hours a week. I finally have time to see more patients AND have a life."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">TN</div>
+          <div>
+            <div class="testimonial-name">Thandi N.</div>
+            <div class="testimonial-role">Physiotherapist, Johannesburg</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I went from making R8k a month on my Shopify store to over R35k in just 4 months. The e-commerce automation strategy was a game changer. Highly recommend to any woman in business!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">ZM</div>
+          <div>
+            <div class="testimonial-name">Zanele M.</div>
+            <div class="testimonial-role">E-commerce Founder, Cape Town</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The 1-on-1 mentorship was worth every rand. She doesn't just give you a template — she understands YOUR business and builds a system around it. My online bookings tripled."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">LK</div>
+          <div>
+            <div class="testimonial-name">Lerato K.</div>
+            <div class="testimonial-role">Wellness Spa Owner, Pretoria</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="section" id="contact" style="background:rgba(255,255,255,.015);">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <span class="section-label reveal">Get In Touch</span>
+        <h2 class="section-title reveal reveal-delay-1">
+          Ready to <em>Automate & Scale?</em>
+        </h2>
+        <div class="gold-divider reveal reveal-delay-2"></div>
+        <p class="reveal reveal-delay-2" style="color:rgba(245,235,232,.7);line-height:1.8;margin-bottom:2.5rem;">
+          Send a message below and I'll get back to you within 24 hours.
+          Or connect via WhatsApp for a faster reply.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:1.5rem;" class="reveal reveal-delay-3">
+          <a href="https://wa.me/27621624345" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:1rem;text-decoration:none;">
+            <div style="width:48px;height:48px;border-radius:12px;background:#25D366;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:600;color:var(--cream);font-size:.95rem;">WhatsApp</div>
+              <div style="color:rgba(245,235,232,.55);font-size:.85rem;">+27 62 162 4345</div>
+            </div>
+          </a>
+          <a href="mailto:hello@shemoneysa.online" style="display:flex;align-items:center;gap:1rem;text-decoration:none;">
+            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--rose));display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <span style="font-size:1.2rem;">✉️</span>
+            </div>
+            <div>
+              <div style="font-weight:600;color:var(--cream);font-size:.95rem;">Email</div>
+              <div style="color:rgba(245,235,232,.55);font-size:.85rem;">hello@shemoneysa.online</div>
+            </div>
+          </a>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,rgba(196,133,122,.2),rgba(168,104,94,.1));border:1px solid rgba(196,133,122,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <span style="font-size:1.2rem;">📍</span>
+            </div>
+            <div>
+              <div style="font-weight:600;color:var(--cream);font-size:.95rem;">Location</div>
+              <div style="color:rgba(245,235,232,.55);font-size:.85rem;">South Africa — serving clients nationwide</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card" style="padding:2.5rem;" class="reveal">
+        <form id="contact-form" class="contact-form" novalidate>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" name="first_name" placeholder="Thandi" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" name="last_name" placeholder="Nkosi" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="whatsapp">WhatsApp Number</label>
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder="+27 71 234 5678" />
+          </div>
+          <div class="form-group">
+            <label for="service">I'm Interested In</label>
+            <select id="service" name="service">
+              <option value="">Select a service…</option>
+              <option>Healthcare Practice Automation</option>
+              <option>E-commerce Growth System</option>
+              <option>AI Integration for Business</option>
+              <option>1-on-1 Business Mentorship</option>
+              <option>VIP Strategy Day</option>
+              <option>Monthly Growth Retainer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell Me About Your Business</label>
+            <textarea id="message" name="message" placeholder="What does your business do? What's your biggest challenge right now?"></textarea>
+          </div>
+          <button type="submit" class="btn-gold form-submit-btn" style="width:100%;justify-content:center;font-size:1rem;padding:1rem;">
+            Send Message →
+          </button>
+          <p style="text-align:center;font-size:.8rem;color:rgba(245,235,232,.35);margin-top:.75rem;">
+            I reply within 24 hours. Or WhatsApp me for faster support.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="font-size:1.4rem;">She Money <em>RSA</em></a>
+      <p>Empowering South African women in healthcare and e-commerce to build businesses powered by automation, AI, and bold strategy.</p>
+      <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+        <a href="https://wa.me/27621624345" target="_blank" rel="noopener" style="width:40px;height:40px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;text-decoration:none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="mailto:hello@shemoneysa.online" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--rose));display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:.95rem;">✉️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Healthcare Automation</a></li>
+        <li><a href="services.html">E-commerce Growth</a></li>
+        <li><a href="services.html">AI Integration</a></li>
+        <li><a href="services.html">1-on-1 Mentorship</a></li>
+        <li><a href="services.html">VIP Strategy Day</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="freebie.html">Free AI Starter Kit</a></li>
+        <li><a href="invoice.html">Request an Invoice</a></li>
+        <li><a href="#about">About She Money RSA</a></li>
+        <li><a href="#testimonials">Client Stories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="mailto:hello@shemoneysa.online">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 She Money RSA. All rights reserved.</div>
+    <div class="status-pulse">Systems online</div>
+    <div>Made with 💛 for South African women</div>
+  </div>
+</footer>
+
+<!-- ── EMAIL POPUP ── -->
+<div class="email-popup-overlay" id="email-popup-overlay" role="dialog" aria-modal="true" aria-label="Subscribe popup">
+  <div class="email-popup">
+    <div class="popup-glow" aria-hidden="true"></div>
+    <div class="popup-glow-2" aria-hidden="true"></div>
+    <button class="popup-close" aria-label="Close">✕</button>
+    <div class="popup-gift" aria-hidden="true">🎁</div>
+    <div class="popup-tag">Free Gift For You</div>
+    <h2>Get the <em>AI Starter Kit</em><br>+ Weekly Business Tips</h2>
+    <p>Join women across South Africa who are automating their businesses and scaling their revenue. Get my free 47-page guide + weekly strategies — no spam, ever.</p>
+    <ul class="popup-bullets">
+      <li>Free AI & E-commerce Starter Kit (instant access)</li>
+      <li>Weekly tips for healthcare & e-commerce businesses</li>
+      <li>Exclusive offers for subscribers only</li>
+      <li>Unsubscribe any time, one click</li>
+    </ul>
+    <form class="popup-form" data-email-form="popup" novalidate>
+      <input type="text" name="name" placeholder="Your first name (optional)" autocomplete="given-name" />
+      <input type="email" name="email" placeholder="your@email.com" required autocomplete="email" />
+      <button type="submit" class="popup-submit">Yes! Send Me the Free Guide →</button>
+    </form>
+    <div class="popup-success" aria-live="polite">
+      <div class="success-icon">🥳</div>
+      <h3>You're In!</h3>
+      <p>Your free guide is ready — <a href="guide.html" style="color:var(--gold);font-weight:700;">click here to read it now →</a></p>
+    </div>
+    <p class="popup-privacy">🔒 No spam. Unsubscribe anytime. Your data is safe with us.</p>
+  </div>
+</div>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/27621624345?text=Hi!%20I%20found%20you%20online%20and%20would%20love%20to%20chat." class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>

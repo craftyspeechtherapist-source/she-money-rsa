@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services & Pricing — She Money RSA</title>
+  <meta name="description" content="Business automation and mentorship packages for South African women in healthcare and e-commerce. View our pricing and services." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/email-capture.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="assets/main.js" defer></script>
+  <script src="assets/email-capture.js" defer></script>
+  <style>
+    .page-hero {
+      padding: 10rem 1.5rem 5rem;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(46,16,32,.95), rgba(26,8,16,1));
+      border-bottom: 1px solid rgba(196,133,122,.15);
+    }
+    .compare-table { width: 100%; border-collapse: collapse; }
+    .compare-table th, .compare-table td {
+      padding: 1rem 1.25rem; text-align: left;
+      border-bottom: 1px solid rgba(196,133,122,.08);
+      font-size: .9rem;
+    }
+    .compare-table th {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; color: var(--gold);
+      background: rgba(196,133,122,.06);
+    }
+    .compare-table td:first-child { color: rgba(245,235,232,.7); }
+    .compare-table td:not(:first-child) { text-align: center; color: var(--cream); }
+    .compare-table tr:hover td { background: rgba(255,255,255,.02); }
+    .check { color: #4ade80; }
+    .cross { color: rgba(245,235,232,.25); }
+    .faq-item {
+      border-bottom: 1px solid rgba(196,133,122,.1);
+      padding: 1.5rem 0;
+    }
+    .faq-q {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--cream); font-size: 1rem;
+    }
+    .faq-a {
+      color: rgba(245,235,232,.65); font-size: .9rem;
+      line-height: 1.7; margin-top: .75rem;
+      display: none;
+    }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform .2s; color: var(--gold); font-size: 1.2rem; }
+    .add-on-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .add-on-card {
+      padding: 1.5rem; border-radius: 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(196,133,122,.12);
+    }
+    .add-on-card h4 { font-family: 'Plus Jakarta Sans',sans-serif; font-weight:700; margin-bottom:.4rem; }
+    .add-on-card .price { color: var(--gold); font-weight:800; margin-top:.75rem; }
+  </style>
+</head>
+<body class="grid-bg">
+
+<!-- Mobile Nav Overlay -->
+<nav class="mobile-nav">
+  <button class="mobile-nav-close">✕</button>
+  <a href="index.html">Home</a>
+  <a href="index.html#about">About</a>
+  <a href="services.html">Services</a>
+  <a href="freebie.html">Free Guide</a>
+  <a href="invoice.html">Invoice</a>
+  <a href="index.html#contact" class="btn-gold" style="font-size:1rem">Book a Call</a>
+</nav>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">She Money <em>RSA</em></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="freebie.html">Free Guide</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="https://wa.me/27621624345?text=Hi%2C%20I%27d%20like%20to%20inquire%20about%20your%20services." class="btn-gold" target="_blank" rel="noopener">Book a Call</a>
+      <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Page Hero -->
+<div class="page-hero">
+  <span class="section-label">Services & Pricing</span>
+  <h1 class="section-title" style="margin-top:.75rem;">
+    Invest in <em>Your Business Freedom</em>
+  </h1>
+  <p class="section-sub" style="margin:1rem auto 0;text-align:center;">
+    All prices are in South African Rand (ZAR). Discovery calls are always free.
+  </p>
+</div>
+
+<!-- ── Pricing Cards ── -->
+<section class="section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <h2 class="section-title reveal">Choose Your <em>Growth Path</em></h2>
+      <p class="section-sub reveal reveal-delay-1" style="margin:0 auto;">Not sure which package is right for you? <a href="https://wa.me/27621624345" target="_blank" style="color:var(--gold);">Chat with me on WhatsApp</a> — I'll point you in the right direction.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <!-- Starter -->
+      <div class="pricing-card reveal">
+        <div style="font-size:1.8rem;margin-bottom:.75rem;">🌱</div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.15rem;font-weight:700;color:var(--cream);">Starter Session</div>
+        <div class="price-amount">R1,200</div>
+        <div class="price-period">per 60-min session</div>
+        <ul class="price-features">
+          <li>1-on-1 strategy session (60 min)</li>
+          <li>Business audit & gap analysis</li>
+          <li>Custom action plan document</li>
+          <li>WhatsApp follow-up support (48hrs)</li>
+          <li>Tool & resource recommendations</li>
+        </ul>
+        <a href="https://wa.me/27621624345?text=Hi%2C%20I%27d%20like%20to%20book%20a%20Starter%20Session%20(R1%2C200)." class="btn-outline" target="_blank" rel="noopener" style="width:100%;justify-content:center;">Book This Session</a>
+      </div>
+
+      <!-- Growth — Featured -->
+      <div class="pricing-card featured reveal reveal-delay-1">
+        <div class="pricing-badge">Most Popular</div>
+        <div style="font-size:1.8rem;margin-bottom:.75rem;">🚀</div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.15rem;font-weight:700;color:var(--cream);">Monthly Growth Retainer</div>
+        <div class="price-amount">R3,800</div>
+        <div class="price-period">per month</div>
+        <ul class="price-features">
+          <li>4 × 60-min mentorship sessions</li>
+          <li>Monthly strategy review & audit</li>
+          <li>Priority WhatsApp support (Mon–Fri)</li>
+          <li>Access to AI toolkit & templates</li>
+          <li>Email marketing & funnel setup</li>
+          <li>Monthly progress report</li>
+          <li>Automation workflow review</li>
+        </ul>
+        <a href="https://wa.me/27621624345?text=Hi%2C%20I%27d%20like%20to%20join%20the%20Monthly%20Growth%20Retainer%20(R3%2C800%2Fmonth)." class="btn-gold" target="_blank" rel="noopener" style="width:100%;justify-content:center;">Start This Month</a>
+      </div>
+
+      <!-- VIP Day -->
+      <div class="pricing-card reveal reveal-delay-2">
+        <div style="font-size:1.8rem;margin-bottom:.75rem;">👑</div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.15rem;font-weight:700;color:var(--cream);">VIP Strategy Day</div>
+        <div class="price-amount">R9,500</div>
+        <div class="price-period">full day (6 hrs)</div>
+        <ul class="price-features">
+          <li>Full-day private intensive (6 hrs)</li>
+          <li>Complete business system audit</li>
+          <li>90-day execution roadmap</li>
+          <li>Automation setup & live training</li>
+          <li>AI tool configuration for your biz</li>
+          <li>30-day WhatsApp support post-session</li>
+          <li>Video recording of the session</li>
+        </ul>
+        <a href="https://wa.me/27621624345?text=Hi%2C%20I%27d%20like%20to%20book%20a%20VIP%20Strategy%20Day%20(R9%2C500)." class="btn-outline" target="_blank" rel="noopener" style="width:100%;justify-content:center;">Book VIP Day</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Project Packages ── -->
+<section class="section" style="background:rgba(255,255,255,.015);padding-top:2rem;">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <span class="section-label reveal">Done-For-You Packages</span>
+      <h2 class="section-title reveal reveal-delay-1">Automation <em>Built For You</em></h2>
+      <p class="section-sub reveal reveal-delay-2" style="margin:0 auto;">One-time project fees. I build the system — you run the business.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;" class="reveal">
+
+      <div class="glass-card" style="padding:2.5rem;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;">
+          <div>
+            <div style="font-size:2rem;">🏥</div>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;margin-top:.75rem;font-size:1.1rem;">Healthcare Practice Automation</h3>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:1.5rem;font-weight:800;color:var(--gold);font-family:'Plus Jakarta Sans',sans-serif;">R6,500</div>
+            <div style="font-size:.8rem;color:rgba(245,235,232,.45);">once-off</div>
+          </div>
+        </div>
+        <p style="color:rgba(245,235,232,.65);font-size:.9rem;line-height:1.7;margin-bottom:1.5rem;">Complete automation setup for your practice: patient intake forms, automated appointment reminders (WhatsApp/email/SMS), billing workflow, social media scheduling, and a custom AI receptionist chatbot.</p>
+        <ul class="price-features" style="margin-bottom:1.5rem;">
+          <li>Patient intake automation</li>
+          <li>Appointment reminder sequences</li>
+          <li>WhatsApp chatbot for bookings</li>
+          <li>Social media content calendar</li>
+          <li>Staff onboarding documents</li>
+          <li>2 weeks post-launch support</li>
+        </ul>
+        <a href="https://wa.me/27621624345?text=Hi%2C%20I%27m%20interested%20in%20the%20Healthcare%20Automation%20package%20(R6%2C500)." class="btn-gold" target="_blank" rel="noopener" style="width:100%;justify-content:center;display:flex;">Enquire Now</a>
+      </div>
+
+      <div class="glass-card" style="padding:2.5rem;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;">
+          <div>
+            <div style="font-size:2rem;">🛒</div>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;margin-top:.75rem;font-size:1.1rem;">E-commerce Growth System</h3>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:1.5rem;font-weight:800;color:var(--gold);font-family:'Plus Jakarta Sans',sans-serif;">R5,500</div>
+            <div style="font-size:.8rem;color:rgba(245,235,232,.45);">once-off</div>
+          </div>
+        </div>
+        <p style="color:rgba(245,235,232,.65);font-size:.9rem;line-height:1.7;margin-bottom:1.5rem;">Full e-commerce automation setup: abandoned cart recovery, welcome email sequences, post-purchase flows, inventory alerts, customer segmentation, and AI-generated product descriptions and social content.</p>
+        <ul class="price-features" style="margin-bottom:1.5rem;">
+          <li>Abandoned cart recovery (65%+ recovery)</li>
+          <li>Email automation sequences</li>
+          <li>AI product descriptions</li>
+          <li>Social media automation</li>
+          <li>Analytics dashboard setup</li>
+          <li>2 weeks post-launch support</li>
+        </ul>
+        <a href="https://wa.me/27621624345?text=Hi%2C%20I%27m%20interested%20in%20the%20E-commerce%20Growth%20System%20(R5%2C500)." class="btn-gold" target="_blank" rel="noopener" style="width:100%;justify-content:center;display:flex;">Enquire Now</a>
+      </div>
+
+      <div class="glass-card" style="padding:2.5rem;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;">
+          <div>
+            <div style="font-size:2rem;">🤖</div>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;margin-top:.75rem;font-size:1.1rem;">AI Integration Package</h3>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:1.5rem;font-weight:800;color:var(--gold);font-family:'Plus Jakarta Sans',sans-serif;">R4,500</div>
+            <div style="font-size:.8rem;color:rgba(245,235,232,.45);">once-off</div>
+          </div>
+        </div>
+        <p style="color:rgba(245,235,232,.65);font-size:.9rem;line-height:1.7;margin-bottom:1.5rem;">I audit your current business tools and integrate the right AI solutions: custom ChatGPT assistant, AI content creation system, automated reporting, and a business intelligence dashboard tailored to your KPIs.</p>
+        <ul class="price-features" style="margin-bottom:1.5rem;">
+          <li>AI business assistant setup</li>
+          <li>Content creation automation</li>
+          <li>Custom GPT for your business</li>
+          <li>KPI dashboard configuration</li>
+          <li>Team training session</li>
+          <li>1 month ongoing optimisation</li>
+        </ul>
+        <a href="https://wa.me/27621624345?text=Hi%2C%20I%27m%20interested%20in%20the%20AI%20Integration%20Package%20(R4%2C500)." class="btn-gold" target="_blank" rel="noopener" style="width:100%;justify-content:center;display:flex;">Enquire Now</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Add-ons ── -->
+<section class="section" style="padding-top:2rem;">
+  <div class="container">
+    <div style="margin-bottom:2.5rem;">
+      <span class="section-label reveal">Add-ons</span>
+      <h2 class="section-title reveal reveal-delay-1">Boost Any Package With <em>Add-on Services</em></h2>
+    </div>
+    <div class="add-on-grid reveal">
+      <div class="add-on-card">
+        <h4>WhatsApp Chatbot</h4>
+        <p style="color:rgba(245,235,232,.6);font-size:.85rem;">24/7 automated customer service bot for enquiries, bookings, and FAQs.</p>
+        <div class="price">+R2,500</div>
+      </div>
+      <div class="add-on-card">
+        <h4>30-Day Social Media Pack</h4>
+        <p style="color:rgba(245,235,232,.6);font-size:.85rem;">30 days of branded content created and scheduled for you via AI tools.</p>
+        <div class="price">+R1,800</div>
+      </div>
+      <div class="add-on-card">
+        <h4>Sales Funnel Build</h4>
+        <p style="color:rgba(245,235,232,.6);font-size:.85rem;">Landing page + lead magnet + nurture sequence that converts visitors to clients.</p>
+        <div class="price">+R3,500</div>
+      </div>
+      <div class="add-on-card">
+        <h4>Staff Training Workshop</h4>
+        <p style="color:rgba(245,235,232,.6);font-size:.85rem;">2-hour virtual session training your team to use all implemented automation tools.</p>
+        <div class="price">+R1,500</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Comparison Table ── -->
+<section class="section" style="background:rgba(255,255,255,.01);padding-top:2rem;">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:2.5rem;">
+      <h2 class="section-title reveal">What's <em>Included</em> in Each Plan</h2>
+    </div>
+    <div style="overflow-x:auto;" class="glass-card reveal">
+      <table class="compare-table" style="min-width:600px;">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Starter<br><span style="font-weight:400;color:rgba(245,235,232,.6);">R1,200</span></th>
+            <th>Monthly Retainer<br><span style="font-weight:400;color:rgba(245,235,232,.6);">R3,800/mo</span></th>
+            <th>VIP Day<br><span style="font-weight:400;color:rgba(245,235,232,.6);">R9,500</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1-on-1 sessions</td><td>1 session</td><td>4/month</td><td>6 hrs</td></tr>
+          <tr><td>Business audit</td><td class="check">✓</td><td class="check">✓ Monthly</td><td class="check">✓ Full audit</td></tr>
+          <tr><td>Action plan document</td><td class="check">✓</td><td class="check">✓ Monthly</td><td class="check">✓ 90-day plan</td></tr>
+          <tr><td>WhatsApp support</td><td>48hrs post</td><td>Mon–Fri</td><td>30 days</td></tr>
+          <tr><td>AI toolkit access</td><td class="cross">–</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Automation setup</td><td class="cross">–</td><td class="check">✓</td><td class="check">✓ Live</td></tr>
+          <tr><td>Session recording</td><td class="cross">–</td><td class="cross">–</td><td class="check">✓</td></tr>
+          <tr><td>Revenue growth target</td><td>Guidance</td><td>2–3× in 3 months</td><td>3× in 90 days</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <div style="text-align:center;margin-bottom:2.5rem;">
+      <h2 class="section-title reveal">Frequently Asked <em>Questions</em></h2>
+    </div>
+    <div class="reveal">
+      <div class="faq-item">
+        <div class="faq-q">Do you work with businesses outside South Africa? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Yes! While I'm based in South Africa, all my sessions are conducted online via Zoom or WhatsApp. I work with clients across Africa, the UK, and beyond.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do I pay? <span class="faq-icon">+</span></div>
+        <div class="faq-a">I accept EFT (bank transfer), PayShap, and PayFast. After booking, I'll send you a formal invoice with payment details. International clients can pay via PayPal.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if I'm not tech-savvy? <span class="faq-icon">+</span></div>
+        <div class="faq-a">That's exactly who I work with! I explain everything in plain language and walk you through every tool step-by-step. You don't need any technical background.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How quickly can I see results? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Most clients see measurable improvements within the first 30 days — reduced admin time, increased bookings, or improved sales conversions. Significant revenue growth typically happens within 60–90 days of consistent implementation.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I switch plans? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Absolutely. Many clients start with a Starter Session to see the value, then move to the Monthly Retainer. We can adjust your plan at any time based on your needs.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What industries do you specialise in? <span class="faq-icon">+</span></div>
+        <div class="faq-a">I specialise in healthcare businesses (clinics, practitioners, wellness centres, pharmacies) and e-commerce stores. My strategies are purpose-built for these niches — not generic business advice.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Email Subscribe ── -->
+<section class="subscribe-bar">
+  <div class="subscribe-bar-inner container">
+    <div>
+      <h3>Not Ready to Buy Yet? Stay Connected.</h3>
+      <p>Get weekly tips on business automation, AI tools, and client growth — free.</p>
+      <div class="sub-count-badge"><strong data-sub-count>0</strong> women already subscribed</div>
+    </div>
+    <form class="subscribe-inline-form" data-email-form="services" novalidate style="position:relative;">
+      <input type="email" name="email" placeholder="your@email.com" required />
+      <button type="submit">Subscribe Free →</button>
+      <span data-feedback style="display:none;font-size:.82rem;color:#4ade80;position:absolute;bottom:-1.75rem;left:0;"></span>
+    </form>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="section" style="background:linear-gradient(135deg,rgba(46,16,32,.95),rgba(26,8,16,1));text-align:center;">
+  <div class="container" style="max-width:640px;">
+    <h2 class="section-title reveal">Not Sure Where to Start?<br><em>Let's Talk for Free.</em></h2>
+    <p class="section-sub reveal reveal-delay-1" style="margin:1rem auto 2rem;">Book a free 30-minute discovery call. No pressure, no pitch — just an honest conversation about your business and what's possible.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;" class="reveal reveal-delay-2">
+      <a href="https://wa.me/27621624345?text=Hi%2C%20I%27d%20like%20to%20book%20a%20free%20discovery%20call!" class="btn-wa" target="_blank" rel="noopener">💬 Book Free Call on WhatsApp</a>
+      <a href="mailto:hello@shemoneysa.online?subject=Service%20Enquiry" class="btn-outline">Send Email →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="font-size:1.4rem;">She Money <em>RSA</em></a>
+      <p>Empowering South African women in healthcare and e-commerce through automation and mentorship.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">All Services</a></li>
+        <li><a href="services.html">Pricing</a></li>
+        <li><a href="invoice.html">Request Invoice</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://wa.me/27621624345" target="_blank">WhatsApp</a></li>
+        <li><a href="mailto:hello@shemoneysa.online">Email</a></li>
+        <li><a href="freebie.html">Free Guide</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 She Money RSA. All rights reserved.</div>
+    <div class="status-pulse">Systems online</div>
+    <div>ZAR pricing · Updated June 2026</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/27621624345" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.closest('.faq-item');
+    item.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>

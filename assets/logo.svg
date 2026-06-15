@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 60" fill="none">
+  <defs>
+    <linearGradient id="rg" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C4857A"/>
+      <stop offset="1" stop-color="#E0A898"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Badge circle -->
+  <circle cx="30" cy="30" r="28" fill="#1A0810"/>
+  <circle cx="30" cy="30" r="28" fill="none" stroke="url(#rg)" stroke-width="1.75"/>
+  <!-- Inner ring accent -->
+  <circle cx="30" cy="30" r="22.5" fill="none" stroke="#C4857A" stroke-width="0.6" opacity="0.22"/>
+
+  <!-- Stylised $ / S currency mark -->
+  <line x1="30" y1="8"  x2="30" y2="13"  stroke="#C4857A" stroke-width="2" stroke-linecap="round"/>
+  <line x1="30" y1="47" x2="30" y2="52"  stroke="#C4857A" stroke-width="2" stroke-linecap="round"/>
+  <text x="30" y="38" text-anchor="middle"
+    font-family="Cormorant Garamond, Georgia, serif"
+    font-style="italic" font-size="26" font-weight="600"
+    fill="#C4857A">S</text>
+
+  <!-- Divider -->
+  <line x1="70" y1="16" x2="70" y2="44" stroke="#C4857A" stroke-width="0.8" opacity="0.3"/>
+
+  <!-- Wordmark -->
+  <text x="82" y="33"
+    font-family="Plus Jakarta Sans, Arial Black, sans-serif"
+    font-size="20" font-weight="800" fill="#F5EBE8">She Money</text>
+
+  <!-- RSA sub-label -->
+  <text x="83" y="48"
+    font-family="Plus Jakarta Sans, Arial, sans-serif"
+    font-size="9.5" font-weight="700" fill="#C4857A" letter-spacing="5">RSA</text>
+</svg>

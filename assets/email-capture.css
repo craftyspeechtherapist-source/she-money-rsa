@@ -1,0 +1,234 @@
+/* ── She Money RSA ─ Email Capture System ── */
+
+/* ── Popup Modal ── */
+.email-popup-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(26,8,16,.85);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity .35s ease;
+}
+.email-popup-overlay.active {
+  opacity: 1; pointer-events: all;
+}
+
+.email-popup {
+  position: relative;
+  background: linear-gradient(135deg, #160810 0%, #1A0810 100%);
+  border: 1px solid rgba(196,133,122,.3);
+  border-radius: 24px;
+  max-width: 520px; width: 100%;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 40px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(196,133,122,.08);
+  transform: scale(.92) translateY(20px);
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  overflow: hidden;
+}
+.email-popup-overlay.active .email-popup {
+  transform: scale(1) translateY(0);
+}
+.popup-glow {
+  position: absolute; top: -80px; right: -80px;
+  width: 280px; height: 280px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,133,122,.12), transparent 70%);
+  pointer-events: none;
+}
+.popup-glow-2 {
+  position: absolute; bottom: -60px; left: -60px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(168,104,94,.08), transparent 70%);
+  pointer-events: none;
+}
+
+.popup-close {
+  position: absolute; top: 1.25rem; right: 1.25rem;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+  color: rgba(245,235,232,.6); font-size: 1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s; line-height: 1;
+}
+.popup-close:hover { background: rgba(255,80,80,.15); color: #ff8080; border-color: rgba(255,80,80,.3); }
+
+.popup-gift {
+  font-size: 2.8rem; margin-bottom: 1rem;
+  animation: gift-bounce 2s ease-in-out infinite;
+}
+@keyframes gift-bounce {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-6px) rotate(3deg); }
+}
+
+.popup-tag {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .3rem .85rem; border-radius: 100px;
+  border: 1px solid rgba(196,133,122,.3);
+  background: rgba(196,133,122,.08);
+  font-size: .72rem; font-weight: 700; color: #C4857A;
+  margin-bottom: 1rem; letter-spacing: .08em; text-transform: uppercase;
+}
+.popup-tag::before { content:''; width:6px;height:6px;border-radius:50%;background:#C4857A; animation: pulse-dot 2s infinite; }
+
+.popup h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.6rem; font-weight: 800; line-height: 1.15;
+  color: #F5EBE8; margin-bottom: .75rem;
+}
+.popup h2 em {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  background: linear-gradient(135deg, #C4857A, #A8685E);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.popup p {
+  color: rgba(245,235,232,.68); font-size: .9rem; line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+
+.popup-bullets {
+  list-style: none; display: flex; flex-direction: column;
+  gap: .5rem; margin-bottom: 1.75rem;
+}
+.popup-bullets li {
+  display: flex; align-items: center; gap: .65rem;
+  font-size: .87rem; color: rgba(245,235,232,.8);
+}
+.popup-bullets li::before { content: '✦'; color: #C4857A; font-size: .65rem; flex-shrink: 0; }
+
+.popup-form { display: flex; flex-direction: column; gap: .75rem; }
+.popup-form input {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(196,133,122,.2);
+  border-radius: 10px; padding: .875rem 1rem;
+  color: #F5EBE8; font-family: 'Inter', sans-serif; font-size: .92rem;
+  outline: none; transition: border-color .2s; width: 100%;
+}
+.popup-form input:focus { border-color: #C4857A; }
+.popup-form input::placeholder { color: rgba(245,235,232,.35); }
+
+.popup-submit {
+  width: 100%; padding: .95rem; border-radius: 10px;
+  background: linear-gradient(135deg, #C4857A, #E0A898);
+  color: #1A0810; font-weight: 800; border: none; cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: .97rem;
+  transition: all .2s; box-shadow: 0 4px 20px rgba(196,133,122,.3);
+}
+.popup-submit:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(196,133,122,.45); }
+.popup-submit:disabled { opacity: .7; cursor: default; transform: none; }
+
+.popup-success {
+  display: none; text-align: center; padding: 1rem 0;
+}
+.popup-success .success-icon {
+  font-size: 2.5rem; margin-bottom: .75rem;
+  animation: pop-in .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes pop-in { from { transform: scale(0); } to { transform: scale(1); } }
+.popup-success h3 {
+  font-family: 'Plus Jakarta Sans',sans-serif; font-size:1.2rem; font-weight:800;
+  color: #F5EBE8; margin-bottom:.5rem;
+}
+.popup-success p { font-size:.87rem; color:rgba(245,235,232,.65); margin:0; }
+
+.popup-privacy {
+  text-align: center; font-size: .75rem;
+  color: rgba(245,235,232,.3); margin-top: .75rem;
+}
+
+/* ── Inline Subscribe Bar ── */
+.subscribe-bar {
+  background: linear-gradient(135deg, rgba(46,16,32,.95), rgba(26,8,16,1));
+  border-top: 1px solid rgba(196,133,122,.12);
+  border-bottom: 1px solid rgba(196,133,122,.12);
+  padding: 3rem 1.5rem;
+}
+.subscribe-bar-inner {
+  max-width: 800px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 3rem; align-items: center;
+}
+.subscribe-bar h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.3rem; font-weight: 800; color: #F5EBE8;
+  margin-bottom: .4rem;
+}
+.subscribe-bar p { font-size: .88rem; color: rgba(245,235,232,.6); }
+.subscribe-inline-form { display: flex; gap: .6rem; }
+.subscribe-inline-form input {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(196,133,122,.2);
+  border-radius: 10px; padding: .75rem 1rem;
+  color: #F5EBE8; font-size: .9rem; outline: none;
+  transition: border-color .2s; min-width: 220px;
+  font-family: 'Inter', sans-serif;
+}
+.subscribe-inline-form input:focus { border-color: #C4857A; }
+.subscribe-inline-form button {
+  padding: .75rem 1.5rem; border-radius: 10px;
+  background: linear-gradient(135deg,#C4857A,#E0A898);
+  color: #1A0810; font-weight: 800; border: none; cursor: pointer;
+  font-family: 'Plus Jakarta Sans',sans-serif; font-size: .88rem;
+  white-space: nowrap; transition: all .2s;
+}
+.subscribe-inline-form button:hover { transform: translateY(-1px); }
+
+/* ── Subscriber count badge ── */
+.sub-count-badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .78rem; color: rgba(245,235,232,.45);
+  margin-top: .5rem;
+}
+.sub-count-badge strong { color: #C4857A; }
+
+/* ── Admin styles ── */
+.admin-table-wrap { overflow-x: auto; }
+.admin-table {
+  width: 100%; border-collapse: collapse; font-size: .88rem;
+}
+.admin-table th {
+  text-align: left; padding: .75rem 1rem;
+  background: rgba(196,133,122,.08);
+  color: #C4857A; font-weight: 700; font-size: .78rem;
+  text-transform: uppercase; letter-spacing: .07em;
+  border-bottom: 1px solid rgba(196,133,122,.15);
+  white-space: nowrap;
+}
+.admin-table td {
+  padding: .875rem 1rem;
+  border-bottom: 1px solid rgba(196,133,122,.06);
+  color: rgba(245,235,232,.8);
+  vertical-align: top;
+}
+.admin-table tr:hover td { background: rgba(255,255,255,.02); }
+.admin-table .tag {
+  display: inline-block; padding: .2rem .6rem; border-radius: 4px;
+  font-size: .72rem; font-weight: 600;
+}
+.tag-freebie  { background: rgba(196,133,122,.12); color: #C4857A; }
+.tag-popup    { background: rgba(168,104,94,.12); color: #A8685E; }
+.tag-footer   { background: rgba(74,222,128,.1);  color: #4ade80; }
+.tag-services { background: rgba(96,165,250,.1);  color: #60a5fa; }
+
+.stat-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+  gap: 1rem; margin-bottom: 2rem;
+}
+.stat-card {
+  padding: 1.25rem; border-radius: 14px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(196,133,122,.12);
+  text-align: center;
+}
+.stat-card .num {
+  font-family: 'Plus Jakarta Sans',sans-serif;
+  font-size: 2rem; font-weight: 800; color: #C4857A;
+}
+.stat-card .lbl { font-size: .8rem; color: rgba(245,235,232,.5); margin-top: .2rem; }
+
+@media (max-width: 600px) {
+  .subscribe-bar-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  .subscribe-inline-form { flex-direction: column; }
+  .popup { padding: 2rem 1.5rem; }
+  .popup h2 { font-size: 1.3rem; }
+}

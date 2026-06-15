@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>She Money RSA — All Links</title>
+  <meta name="description" content="She Money RSA — Business automation and mentorship for women in healthcare and e-commerce. Follow the links below." />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #1A0810;
+      min-height: 100dvh;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 3rem 1rem 5rem;
+      position: relative; overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(196,133,122,.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(168,104,94,.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .wrapper {
+      width: 100%; max-width: 420px;
+      display: flex; flex-direction: column; align-items: center;
+      position: relative; z-index: 1;
+    }
+    .avatar {
+      width: 96px; height: 96px; border-radius: 50%;
+      background: linear-gradient(135deg, #C4857A, #A8685E);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; font-weight: 800; color: #1A0810;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 0 0 4px rgba(196,133,122,.2), 0 0 0 8px rgba(196,133,122,.08);
+    }
+    .name {
+      font-size: 1.4rem; font-weight: 800; color: #F5EBE8;
+      margin-bottom: .25rem;
+    }
+    .name em {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      background: linear-gradient(135deg, #C4857A, #A8685E);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .bio {
+      font-size: .9rem; color: rgba(245,235,232,.6);
+      text-align: center; max-width: 320px;
+      line-height: 1.6; margin-bottom: 2rem;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .3rem .9rem; border-radius: 100px;
+      border: 1px solid rgba(196,133,122,.3);
+      background: rgba(196,133,122,.08);
+      font-size: .75rem; font-weight: 600; color: #C4857A;
+      margin-bottom: 2rem; letter-spacing: .06em;
+    }
+    .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #C4857A; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.7)} }
+
+    .links { width: 100%; display: flex; flex-direction: column; gap: .85rem; }
+    .link-btn {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+      border: 1px solid rgba(196,133,122,.15);
+      background: rgba(255,255,255,.04);
+      color: #F5EBE8;
+      backdrop-filter: blur(10px);
+    }
+    .link-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(196,133,122,.15); border-color: rgba(196,133,122,.3); }
+    .link-btn.primary {
+      background: linear-gradient(135deg, #C4857A, #E0A898);
+      color: #1A0810; border-color: transparent;
+      box-shadow: 0 4px 20px rgba(196,133,122,.3);
+    }
+    .link-btn.primary:hover { box-shadow: 0 8px 30px rgba(196,133,122,.5); }
+    .link-btn.wa {
+      background: #25D366; color: white; border-color: transparent;
+      box-shadow: 0 4px 20px rgba(37,211,102,.3);
+    }
+    .link-btn.wa:hover { box-shadow: 0 8px 30px rgba(37,211,102,.5); }
+    .link-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .link-btn.primary .link-icon { background: rgba(26,8,16,.15); }
+    .link-btn.wa .link-icon { background: rgba(0,0,0,.1); }
+    .link-text { flex: 1; }
+    .link-title { font-weight: 700; font-size: .95rem; }
+    .link-sub { font-size: .78rem; opacity: .7; margin-top: .1rem; }
+    .link-arrow { font-size: .85rem; opacity: .6; }
+
+    .section-divider {
+      width: 100%; text-align: center; margin: .5rem 0;
+      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(245,235,232,.3); font-weight: 600;
+    }
+
+    .socials {
+      display: flex; gap: 1rem; margin-top: 2rem;
+    }
+    .social-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(196,133,122,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; text-decoration: none;
+      transition: all .2s;
+    }
+    .social-icon:hover { background: rgba(196,133,122,.1); border-color: rgba(196,133,122,.3); }
+
+    .footer-note { margin-top: 2.5rem; font-size: .75rem; color: rgba(245,235,232,.25); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="avatar">SM</div>
+    <div class="name">She Money <em>RSA</em></div>
+    <p class="bio">Business automation & 1-on-1 mentorship for women in healthcare & e-commerce 🇿🇦</p>
+    <div class="badge">Now accepting new clients for 2026</div>
+
+    <div class="links">
+
+      <!-- Primary CTA -->
+      <a href="https://wa.me/27621624345?text=Hi!%20I%20found%20your%20link%20on%20social%20media%20and%20I%27d%20love%20to%20book%20a%20free%20discovery%20call." class="link-btn wa" target="_blank" rel="noopener">
+        <div class="link-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div class="link-text">
+          <div class="link-title">Book a Free Discovery Call</div>
+          <div class="link-sub">WhatsApp me directly · No commitment</div>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a href="index.html" class="link-btn primary">
+        <div class="link-icon">🌐</div>
+        <div class="link-text">
+          <div class="link-title">Visit My Website</div>
+          <div class="link-sub">Learn more about She Money RSA</div>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <div class="section-divider">Free Resource</div>
+
+      <a href="freebie.html" class="link-btn">
+        <div class="link-icon">🎁</div>
+        <div class="link-text">
+          <div class="link-title">Free AI Starter Kit</div>
+          <div class="link-sub">For women in business — 47 pages, 100% free</div>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <div class="section-divider">Services</div>
+
+      <a href="services.html" class="link-btn">
+        <div class="link-icon">💼</div>
+        <div class="link-text">
+          <div class="link-title">Services & Pricing</div>
+          <div class="link-sub">Mentorship · Automation · AI integration</div>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a href="services.html#healthcare" class="link-btn">
+        <div class="link-icon">🏥</div>
+        <div class="link-text">
+          <div class="link-title">Healthcare Automation</div>
+          <div class="link-sub">For clinics, practitioners & wellness businesses</div>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a href="services.html#ecommerce" class="link-btn">
+        <div class="link-icon">🛒</div>
+        <div class="link-text">
+          <div class="link-title">E-commerce Growth</div>
+          <div class="link-sub">Scale your online store with AI automation</div>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <div class="section-divider">Contact</div>
+
+      <a href="mailto:hello@shemoneysa.online" class="link-btn">
+        <div class="link-icon">✉️</div>
+        <div class="link-text">
+          <div class="link-title">Email Me</div>
+          <div class="link-sub">hello@shemoneysa.online</div>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+    </div>
+
+    <div class="footer-note">
+      © 2026 She Money RSA · South Africa 🇿🇦<br>
+      Empowering women to build businesses that work while they sleep
+    </div>
+  </div>
+</body>
+</html>

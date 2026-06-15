@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice Generator — She Money RSA</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="assets/main.js" defer></script>
+  <style>
+    .invoice-page { padding: 8rem 1.5rem 4rem; }
+    .invoice-builder {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; max-width: 1100px; margin: 0 auto;
+      align-items: flex-start;
+    }
+    .builder-panel {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(196,133,122,.15);
+      border-radius: 20px; padding: 2rem;
+    }
+    .builder-panel h3 {
+      font-family: 'Plus Jakarta Sans',sans-serif;
+      font-size: 1rem; font-weight: 700; color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .line-items { display: flex; flex-direction: column; gap: .75rem; }
+    .line-item-row {
+      display: grid; grid-template-columns: 2fr 1fr 1fr auto;
+      gap: .5rem; align-items: center;
+    }
+    .line-item-row input {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(196,133,122,.2);
+      border-radius: 8px; padding: .6rem .75rem;
+      color: var(--cream); font-size: .85rem; width: 100%;
+      font-family: 'Inter',sans-serif; outline: none;
+    }
+    .line-item-row input:focus { border-color: var(--gold); }
+    .remove-btn {
+      background: rgba(255,80,80,.1); border: 1px solid rgba(255,80,80,.2);
+      color: rgba(255,100,100,.8); border-radius: 8px;
+      width: 32px; height: 32px; cursor: pointer; font-size: .9rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .add-line-btn {
+      margin-top: .75rem; background: none;
+      border: 1px dashed rgba(196,133,122,.3);
+      color: var(--gold); border-radius: 8px;
+      padding: .6rem 1rem; width: 100%; cursor: pointer;
+      font-size: .85rem; transition: all .2s;
+    }
+    .add-line-btn:hover { background: rgba(196,133,122,.08); }
+
+    /* Invoice preview */
+    .invoice-preview {
+      background: white; color: #111;
+      border-radius: 16px; padding: 3rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+      position: sticky; top: 6rem;
+      min-height: 600px;
+    }
+    .inv-header { display: flex; justify-content: space-between; margin-bottom: 2.5rem; }
+    .inv-brand-name {
+      font-family: 'Plus Jakarta Sans',sans-serif;
+      font-size: 1.4rem; font-weight: 800;
+      background: linear-gradient(135deg, #C4857A, #A8685E);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .inv-brand-tagline { font-size: .75rem; color: #888; margin-top: .2rem; }
+    .inv-title {
+      font-family: 'Plus Jakarta Sans',sans-serif;
+      font-size: 2rem; font-weight: 800; color: #180A12;
+      text-align: right;
+    }
+    .inv-number { font-size: .85rem; color: #888; text-align: right; margin-top: .25rem; }
+    .inv-meta {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2rem; margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: #F5EBE8;
+      border-radius: 10px;
+    }
+    .inv-meta-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: #888; margin-bottom: .25rem; }
+    .inv-meta-value { font-weight: 600; color: #180A12; font-size: .9rem; }
+    .inv-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+    .inv-table th {
+      text-align: left; font-size: .75rem; text-transform: uppercase;
+      letter-spacing: .08em; color: #888;
+      padding: .6rem .75rem; border-bottom: 2px solid #E8E0D8;
+      font-family: 'Plus Jakarta Sans',sans-serif;
+    }
+    .inv-table th:last-child, .inv-table td:last-child { text-align: right; }
+    .inv-table td {
+      padding: .75rem; border-bottom: 1px solid #F0E8E0;
+      font-size: .9rem; color: #333;
+    }
+    .inv-totals { margin-left: auto; width: 220px; }
+    .inv-total-row { display: flex; justify-content: space-between; padding: .4rem 0; font-size: .9rem; color: #555; }
+    .inv-total-final {
+      display: flex; justify-content: space-between;
+      padding: .75rem;
+      background: linear-gradient(135deg, #C4857A, #A8685E);
+      color: white; border-radius: 8px; margin-top: .5rem;
+      font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .inv-payment {
+      margin-top: 2rem; padding: 1.25rem;
+      background: #F5E8E5; border-radius: 10px;
+    }
+    .inv-payment-title { font-weight: 700; color: #180A12; font-size: .9rem; margin-bottom: .75rem; }
+    .inv-payment p { font-size: .82rem; color: #555; margin: .2rem 0; }
+    .inv-footer {
+      margin-top: 2rem; padding-top: 1.5rem;
+      border-top: 1px solid #E8E0D8;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .78rem; color: #aaa;
+    }
+    .inv-status {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .3rem .75rem; border-radius: 100px;
+      background: rgba(196,133,122,.1); color: #C4857A;
+      font-size: .75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .inv-status.paid { background: rgba(74,222,128,.1); color: #16a34a; }
+
+    .print-invoice-btn {
+      margin-top: 1rem; width: 100%;
+      padding: .875rem; border-radius: 10px;
+      background: linear-gradient(135deg, #C4857A, #E0A898);
+      color: #1A0810; font-weight: 800; border: none; cursor: pointer;
+      font-family: 'Plus Jakarta Sans',sans-serif; font-size: .95rem;
+      transition: opacity .2s;
+    }
+    .print-invoice-btn:hover { opacity: .9; }
+
+    @media (max-width: 900px) {
+      .invoice-builder { grid-template-columns: 1fr; }
+      .invoice-preview { position: static; }
+    }
+    @media print {
+      .navbar, .invoice-builder > div:first-child, .print-invoice-btn,
+      .wa-float, footer, .builder-panel { display: none !important; }
+      .invoice-builder { display: block; }
+      .invoice-preview {
+        box-shadow: none; border-radius: 0;
+        padding: 1.5rem; background: white; color: #111;
+      }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body class="grid-bg">
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">She Money <em>RSA</em></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="freebie.html">Free Guide</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="https://wa.me/27621624345" class="btn-gold" target="_blank">Book a Call</a>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="invoice-page">
+  <div style="max-width:1100px;margin:0 auto 2rem;">
+    <span class="section-label">Invoice Generator</span>
+    <h1 class="section-title" style="margin-top:.5rem;">Create a Professional <em>Invoice</em></h1>
+    <p style="color:rgba(245,235,232,.6);">Fill in the details on the left — your invoice updates live on the right. Print or save as PDF when done.</p>
+  </div>
+
+  <div class="invoice-builder">
+
+    <!-- Builder Panel -->
+    <div>
+      <!-- Client Info -->
+      <div class="builder-panel" style="margin-bottom:1.5rem;">
+        <h3>📋 Invoice Details</h3>
+        <div class="contact-form">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+            <div class="form-group">
+              <label>Invoice Number</label>
+              <input type="text" id="inv-num" value="INV-001" oninput="updateInvoice()" />
+            </div>
+            <div class="form-group">
+              <label>Invoice Date</label>
+              <input type="date" id="inv-date" oninput="updateInvoice()" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Due Date</label>
+            <input type="date" id="inv-due" oninput="updateInvoice()" />
+          </div>
+          <div class="form-group">
+            <label>Invoice Status</label>
+            <select id="inv-status" onchange="updateInvoice()">
+              <option value="unpaid">Unpaid</option>
+              <option value="paid">Paid</option>
+              <option value="partial">Partial Payment</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="builder-panel" style="margin-bottom:1.5rem;">
+        <h3>👤 Bill To (Client Details)</h3>
+        <div class="contact-form">
+          <div class="form-group">
+            <label>Client Name / Business</label>
+            <input type="text" id="client-name" placeholder="Zanele Mokoena" oninput="updateInvoice()" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="client-email" placeholder="zanele@example.com" oninput="updateInvoice()" />
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" id="client-phone" placeholder="+27 71 234 5678" oninput="updateInvoice()" />
+          </div>
+          <div class="form-group">
+            <label>Address (optional)</label>
+            <input type="text" id="client-address" placeholder="City, Province" oninput="updateInvoice()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="builder-panel" style="margin-bottom:1.5rem;">
+        <h3>🧾 Line Items</h3>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:.5rem;margin-bottom:.5rem;">
+          <div style="font-size:.75rem;color:rgba(245,235,232,.45);text-transform:uppercase;letter-spacing:.06em;">Description</div>
+          <div style="font-size:.75rem;color:rgba(245,235,232,.45);text-transform:uppercase;letter-spacing:.06em;">Qty</div>
+          <div style="font-size:.75rem;color:rgba(245,235,232,.45);text-transform:uppercase;letter-spacing:.06em;">Rate (R)</div>
+          <div></div>
+        </div>
+        <div class="line-items" id="line-items">
+          <div class="line-item-row">
+            <input type="text" placeholder="Service description" class="item-desc" oninput="updateInvoice()" />
+            <input type="number" placeholder="1" value="1" class="item-qty" min="1" oninput="updateInvoice()" />
+            <input type="number" placeholder="0.00" class="item-rate" min="0" step="0.01" oninput="updateInvoice()" />
+            <button class="remove-btn" onclick="removeItem(this)">✕</button>
+          </div>
+        </div>
+        <button class="add-line-btn" onclick="addItem()">+ Add Line Item</button>
+      </div>
+
+      <div class="builder-panel" style="margin-bottom:1.5rem;">
+        <h3>💸 Tax & Discount</h3>
+        <div class="contact-form">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+            <div class="form-group">
+              <label>VAT % (leave 0 if not VAT registered)</label>
+              <input type="number" id="inv-vat" value="0" min="0" max="100" step="0.5" oninput="updateInvoice()" />
+            </div>
+            <div class="form-group">
+              <label>Discount (R)</label>
+              <input type="number" id="inv-discount" value="0" min="0" step="1" oninput="updateInvoice()" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="builder-panel" style="margin-bottom:1.5rem;">
+        <h3>📝 Notes</h3>
+        <div class="form-group">
+          <textarea id="inv-notes" placeholder="Payment terms, thank you message, etc." style="background:rgba(255,255,255,.05);border:1px solid rgba(196,133,122,.2);border-radius:10px;padding:.875rem;color:var(--cream);font-family:'Inter',sans-serif;font-size:.9rem;min-height:80px;width:100%;resize:vertical;outline:none;" oninput="updateInvoice()">Thank you for your business! Please make payment within 7 days of the invoice date.
+
+Bank: [Your Bank Name]
+Account Name: She Money RSA
+Account Number: [Your Account Number]
+Branch Code: [Branch Code]
+Reference: [Invoice Number]</textarea>
+        </div>
+      </div>
+
+      <button class="print-invoice-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+      <p style="text-align:center;font-size:.8rem;color:rgba(245,235,232,.35);margin-top:.75rem;">
+        Use your browser's "Print" → "Save as PDF" to download
+      </p>
+    </div>
+
+    <!-- Invoice Preview -->
+    <div>
+      <div class="invoice-preview" id="invoice-preview">
+        <div class="inv-header">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:.5rem;">
+              <svg width="38" height="38" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="16.5" fill="#1A0810" stroke="#C4857A" stroke-width="1.5"/>
+                <circle cx="18" cy="18" r="13" fill="none" stroke="#C4857A" stroke-width="0.6" opacity="0.22"/>
+                <line x1="18" y1="5.5" x2="18" y2="9" stroke="#C4857A" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="18" y1="27" x2="18" y2="30.5" stroke="#C4857A" stroke-width="1.5" stroke-linecap="round"/>
+                <text x="18" y="25" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" font-weight="600" fill="#C4857A">S</text>
+              </svg>
+              <div class="inv-brand-name">She Money RSA</div>
+            </div>
+            <div class="inv-brand-tagline">Business Automation & Mentorship</div>
+            <div style="margin-top:.5rem;font-size:.8rem;color:#888;">
+              hello@shemoneysa.online<br>
+              +27 62 162 4345<br>
+              South Africa
+            </div>
+          </div>
+          <div>
+            <div class="inv-title">INVOICE</div>
+            <div class="inv-number" id="preview-num">INV-001</div>
+            <div style="margin-top:.5rem;text-align:right;">
+              <span class="inv-status" id="preview-status">Unpaid</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="inv-meta">
+          <div>
+            <div class="inv-meta-label">Bill To</div>
+            <div class="inv-meta-value" id="preview-client">—</div>
+            <div style="font-size:.82rem;color:#666;margin-top:.2rem;" id="preview-client-sub"></div>
+          </div>
+          <div>
+            <div class="inv-meta-label">Invoice Date</div>
+            <div class="inv-meta-value" id="preview-date">—</div>
+            <div class="inv-meta-label" style="margin-top:.75rem;">Due Date</div>
+            <div class="inv-meta-value" id="preview-due">—</div>
+          </div>
+        </div>
+
+        <table class="inv-table">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Qty</th>
+              <th>Rate</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody id="preview-items">
+            <tr><td colspan="4" style="text-align:center;color:#bbb;padding:2rem 0;">Add items on the left to see them here</td></tr>
+          </tbody>
+        </table>
+
+        <div style="display:flex;justify-content:flex-end;">
+          <div class="inv-totals">
+            <div class="inv-total-row"><span>Subtotal</span><span id="preview-subtotal">R 0.00</span></div>
+            <div class="inv-total-row" id="vat-row" style="display:none;"><span>VAT (<span id="vat-pct">0</span>%)</span><span id="preview-vat">R 0.00</span></div>
+            <div class="inv-total-row" id="discount-row" style="display:none;"><span style="color:#e55;">Discount</span><span id="preview-discount">-R 0.00</span></div>
+            <div class="inv-total-final"><span>Total Due</span><span id="preview-total">R 0.00</span></div>
+          </div>
+        </div>
+
+        <div class="inv-payment">
+          <div class="inv-payment-title">💳 Payment Details</div>
+          <div id="preview-notes" style="font-size:.82rem;color:#555;line-height:1.6;white-space:pre-line;"></div>
+        </div>
+
+        <div class="inv-footer">
+          <div>She Money RSA · shemoneysa.online</div>
+          <div>Thank you for your business! 💛</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="font-size:1.4rem;">She Money <em>RSA</em></a>
+      <p>Professional tools for South African women in business.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="freebie.html">Free Guide</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h4>Contact</h4>
+      <ul>
+        <li><a href="https://wa.me/27621624345" target="_blank">WhatsApp</a></li>
+        <li><a href="mailto:hello@shemoneysa.online">Email</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h4>Legal</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 She Money RSA. All rights reserved.</div>
+    <div class="status-pulse">Invoice tool online</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/27621624345" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// Set default dates
+const today = new Date();
+document.getElementById('inv-date').value = today.toISOString().split('T')[0];
+const due = new Date(today); due.setDate(due.getDate() + 7);
+document.getElementById('inv-due').value = due.toISOString().split('T')[0];
+
+function fmt(n) { return 'R ' + Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function fmtDate(d) {
+  if (!d) return '—';
+  const [y,m,dd] = d.split('-');
+  return `${dd} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]} ${y}`;
+}
+
+function updateInvoice() {
+  // Number / status
+  document.getElementById('preview-num').textContent = document.getElementById('inv-num').value || 'INV-001';
+  const statusEl = document.getElementById('preview-status');
+  const statusVal = document.getElementById('inv-status').value;
+  statusEl.textContent = statusVal.charAt(0).toUpperCase() + statusVal.slice(1);
+  statusEl.className = 'inv-status' + (statusVal === 'paid' ? ' paid' : '');
+
+  // Dates
+  document.getElementById('preview-date').textContent = fmtDate(document.getElementById('inv-date').value);
+  document.getElementById('preview-due').textContent = fmtDate(document.getElementById('inv-due').value);
+
+  // Client
+  const cn = document.getElementById('client-name').value;
+  document.getElementById('preview-client').textContent = cn || '—';
+  const sub = [document.getElementById('client-email').value, document.getElementById('client-phone').value, document.getElementById('client-address').value].filter(Boolean).join(' · ');
+  document.getElementById('preview-client-sub').textContent = sub;
+
+  // Line items
+  const rows = document.querySelectorAll('.line-item-row');
+  const tbody = document.getElementById('preview-items');
+  tbody.innerHTML = '';
+  let subtotal = 0;
+  let hasItems = false;
+  rows.forEach(row => {
+    const desc = row.querySelector('.item-desc').value;
+    const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
+    const rate = parseFloat(row.querySelector('.item-rate').value) || 0;
+    if (!desc && !rate) return;
+    hasItems = true;
+    const amount = qty * rate;
+    subtotal += amount;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${desc || '—'}</td><td>${qty}</td><td>${fmt(rate)}</td><td>${fmt(amount)}</td>`;
+    tbody.appendChild(tr);
+  });
+  if (!hasItems) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#bbb;padding:2rem 0;">Add items on the left to see them here</td></tr>';
+  }
+
+  // Totals
+  const vatPct = parseFloat(document.getElementById('inv-vat').value) || 0;
+  const discount = parseFloat(document.getElementById('inv-discount').value) || 0;
+  const vatAmt = subtotal * (vatPct / 100);
+  const total = subtotal + vatAmt - discount;
+
+  document.getElementById('preview-subtotal').textContent = fmt(subtotal);
+  const vatRow = document.getElementById('vat-row');
+  if (vatPct > 0) { vatRow.style.display = 'flex'; document.getElementById('preview-vat').textContent = fmt(vatAmt); document.getElementById('vat-pct').textContent = vatPct; }
+  else vatRow.style.display = 'none';
+  const discRow = document.getElementById('discount-row');
+  if (discount > 0) { discRow.style.display = 'flex'; document.getElementById('preview-discount').textContent = '-' + fmt(discount); }
+  else discRow.style.display = 'none';
+  document.getElementById('preview-total').textContent = fmt(total);
+
+  // Notes
+  document.getElementById('preview-notes').textContent = document.getElementById('inv-notes').value;
+}
+
+function addItem() {
+  const container = document.getElementById('line-items');
+  const row = document.createElement('div');
+  row.className = 'line-item-row';
+  row.innerHTML = `
+    <input type="text" placeholder="Service description" class="item-desc" oninput="updateInvoice()" />
+    <input type="number" placeholder="1" value="1" class="item-qty" min="1" oninput="updateInvoice()" />
+    <input type="number" placeholder="0.00" class="item-rate" min="0" step="0.01" oninput="updateInvoice()" />
+    <button class="remove-btn" onclick="removeItem(this)">✕</button>
+  `;
+  container.appendChild(row);
+}
+
+function removeItem(btn) {
+  const rows = document.querySelectorAll('.line-item-row');
+  if (rows.length > 1) { btn.closest('.line-item-row').remove(); updateInvoice(); }
+}
+
+updateInvoice();
+</script>
+</body>
+</html>

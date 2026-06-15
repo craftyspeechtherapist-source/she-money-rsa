@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free AI Starter Kit — She Money RSA</title>
+  <meta name="description" content="Get the free AI & E-commerce Starter Kit for South African women in business. 47 pages of tools, templates, and action plans." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/email-capture.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="assets/main.js" defer></script>
+  <script src="assets/email-capture.js" defer></script>
+  <style>
+    .freebie-hero {
+      min-height: 100dvh;
+      display: flex; align-items: center;
+      background: linear-gradient(135deg, rgba(46,16,32,1) 0%, rgba(26,8,16,1) 60%);
+      position: relative; overflow: hidden;
+      padding: 8rem 1.5rem 5rem;
+    }
+    .freebie-hero::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,133,122,.12), transparent 70%);
+      pointer-events: none;
+    }
+    .freebie-hero::after {
+      content: '';
+      position: absolute; bottom: -150px; left: -100px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(168,104,94,.08), transparent 70%);
+      pointer-events: none;
+    }
+    .freebie-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+      max-width: 1160px; margin: 0 auto; width: 100%;
+    }
+    .mockup-book {
+      position: relative; max-width: 420px; margin: 0 auto;
+    }
+    .book-cover {
+      background: linear-gradient(135deg, #2E1020, #160810);
+      border-radius: 12px 18px 18px 12px;
+      border-left: 8px solid var(--gold);
+      padding: 3rem 2.5rem;
+      box-shadow:
+        -6px 0 0 rgba(196,133,122,.3),
+        -12px 0 0 rgba(196,133,122,.15),
+        0 30px 60px rgba(0,0,0,.6),
+        inset 1px 0 0 rgba(255,255,255,.05);
+      position: relative;
+    }
+    .book-cover::after {
+      content: '';
+      position: absolute; top: 0; right: -4px; bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, rgba(196,133,122,.3), rgba(196,133,122,.1));
+      border-radius: 0 4px 4px 0;
+    }
+    .book-number {
+      font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 2rem;
+    }
+    .book-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.6rem; font-weight: 800; line-height: 1.2;
+      color: var(--cream); margin-bottom: .75rem;
+    }
+    .book-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 1.1rem;
+      color: var(--rose-lt); margin-bottom: 2rem;
+    }
+    .book-by {
+      display: flex; align-items: center; gap: .75rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(196,133,122,.2);
+    }
+    .book-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: var(--dark);
+    }
+    .book-by-name { font-size: .85rem; font-weight: 600; color: var(--cream); }
+    .book-by-role { font-size: .75rem; color: rgba(245,235,232,.5); }
+    .book-badge {
+      position: absolute; top: -16px; right: -16px;
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--dark); font-size: .65rem; font-weight: 800;
+      text-align: center; text-transform: uppercase; letter-spacing: .04em;
+      box-shadow: 0 4px 20px rgba(196,133,122,.4);
+      animation: spin-slow 8s linear infinite;
+    }
+    @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .chapter-list { display: flex; flex-direction: column; gap: .6rem; margin-top: 1.5rem; }
+    .chapter-item {
+      display: flex; align-items: center; gap: .75rem;
+      padding: .75rem 1rem; border-radius: 10px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(196,133,122,.08);
+      font-size: .9rem; color: rgba(245,235,232,.8);
+      transition: all .2s;
+      text-decoration: none;
+    }
+    .chapter-item:hover { background: rgba(196,133,122,.08); border-color: rgba(196,133,122,.25); color: var(--cream); }
+    .chapter-num {
+      width: 28px; height: 28px; border-radius: 6px;
+      background: linear-gradient(135deg, rgba(196,133,122,.2), rgba(168,104,94,.1));
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; font-weight: 700; color: var(--gold);
+      flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+      .freebie-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .mockup-book { max-width: 320px; }
+      .book-title { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body class="grid-bg">
+
+<nav class="mobile-nav">
+  <button class="mobile-nav-close">✕</button>
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="freebie.html">Free Guide</a>
+  <a href="index.html#contact" class="btn-gold">Book a Call</a>
+</nav>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">She Money <em>RSA</em></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="freebie.html" style="color:var(--gold);">Free Guide</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="https://wa.me/27621624345" class="btn-gold" target="_blank">Book a Call</a>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Freebie Hero -->
+<section class="freebie-hero">
+  <div class="freebie-layout">
+    <div>
+      <div class="hero-badge" style="margin-bottom:1.5rem;">
+        <span class="dot"></span>
+        100% Free · No Email Required
+      </div>
+      <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.1;margin-bottom:1.25rem;">
+        The <span style="background:linear-gradient(135deg,var(--gold),var(--rose));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'Cormorant Garamond',serif;font-style:italic;">AI Starter Kit</span><br>
+        for South African<br>Women in Business
+      </h1>
+      <p style="color:rgba(245,235,232,.75);font-size:1.1rem;line-height:1.8;margin-bottom:2rem;max-width:480px;">
+        Everything I wish I'd had when I started — the exact AI tools, automation templates,
+        and e-commerce strategies that are helping my clients 3× their revenue in 90 days.
+        Completely free. No strings attached.
+      </p>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2rem;">
+        <a href="guide.html" class="btn-gold" style="font-size:1.05rem;padding:1rem 2rem;">
+          📖 Read the Guide Now →
+        </a>
+        <a href="https://wa.me/27621624345?text=Hi!%20I%20just%20read%20your%20free%20AI%20guide%20and%20would%20love%20to%20chat%20about%20working%20together." class="btn-wa" target="_blank" rel="noopener">
+          💬 Chat with Me on WhatsApp
+        </a>
+      </div>
+      <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:rgba(245,235,232,.55);">
+          <span style="color:var(--gold);">✓</span> 47 pages of pure value
+        </div>
+        <div style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:rgba(245,235,232,.55);">
+          <span style="color:var(--gold);">✓</span> Practical templates included
+        </div>
+        <div style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:rgba(245,235,232,.55);">
+          <span style="color:var(--gold);">✓</span> SA-specific advice
+        </div>
+      </div>
+    </div>
+
+    <!-- Book Mockup -->
+    <div class="mockup-book">
+      <div class="book-cover">
+        <div class="book-badge">FREE<br>2026<br>EDITION</div>
+        <div class="book-number">She Money RSA · Edition 1</div>
+        <div class="book-title">AI & E-commerce<br>Starter Kit</div>
+        <div class="book-subtitle">for Women in Business</div>
+        <div style="display:flex;gap:1.5rem;margin-bottom:1.5rem;">
+          <div style="text-align:center;">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.4rem;font-weight:800;color:var(--gold);">12</div>
+            <div style="font-size:.7rem;color:rgba(245,235,232,.5);">AI Tools</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.4rem;font-weight:800;color:var(--gold);">5</div>
+            <div style="font-size:.7rem;color:rgba(245,235,232,.5);">Day Plan</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.4rem;font-weight:800;color:var(--gold);">8</div>
+            <div style="font-size:.7rem;color:rgba(245,235,232,.5);">Templates</div>
+          </div>
+        </div>
+        <div class="book-by">
+          <div class="book-avatar">SM</div>
+          <div>
+            <div class="book-by-name">She Money RSA</div>
+            <div class="book-by-role">Business Automation Specialist</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What's Inside -->
+<section class="section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <span class="section-label reveal">Inside the Guide</span>
+      <h2 class="section-title reveal reveal-delay-1">What You'll <em>Learn & Build</em></h2>
+    </div>
+    <div class="chapter-list reveal" style="max-width:720px;margin:0 auto;">
+      <a href="guide.html#intro" class="chapter-item">
+        <div class="chapter-num">01</div>
+        <div>
+          <div style="font-weight:600;color:var(--cream);">Why AI is Non-Negotiable for Women in Business (2026)</div>
+          <div style="font-size:.8rem;color:rgba(245,235,232,.45);">The SA market reality + how to get ahead of the curve</div>
+        </div>
+        <span style="margin-left:auto;color:var(--gold);">→</span>
+      </a>
+      <a href="guide.html#tools" class="chapter-item">
+        <div class="chapter-num">02</div>
+        <div>
+          <div style="font-weight:600;color:var(--cream);">12 Free AI Tools That Will Transform Your Business</div>
+          <div style="font-size:.8rem;color:rgba(245,235,232,.45);">Curated for healthcare and e-commerce businesses in SA</div>
+        </div>
+        <span style="margin-left:auto;color:var(--gold);">→</span>
+      </a>
+      <a href="guide.html#ecommerce" class="chapter-item">
+        <div class="chapter-num">03</div>
+        <div>
+          <div style="font-weight:600;color:var(--cream);">E-commerce on a Budget: Start Selling Online in 7 Days</div>
+          <div style="font-size:.8rem;color:rgba(245,235,232,.45);">Shopify vs. Takealot vs. Instagram shop — what's right for you</div>
+        </div>
+        <span style="margin-left:auto;color:var(--gold);">→</span>
+      </a>
+      <a href="guide.html#automation" class="chapter-item">
+        <div class="chapter-num">04</div>
+        <div>
+          <div style="font-weight:600;color:var(--cream);">The She Money Automation Framework™</div>
+          <div style="font-size:.8rem;color:rgba(245,235,232,.45);">The 5-step system to automate 80% of your admin in 2 weeks</div>
+        </div>
+        <span style="margin-left:auto;color:var(--gold);">→</span>
+      </a>
+      <a href="guide.html#content" class="chapter-item">
+        <div class="chapter-num">05</div>
+        <div>
+          <div style="font-weight:600;color:var(--cream);">Content That Converts: Using AI to Attract Premium Clients</div>
+          <div style="font-size:.8rem;color:rgba(245,235,232,.45);">ChatGPT prompts + a 30-day content calendar template</div>
+        </div>
+        <span style="margin-left:auto;color:var(--gold);">→</span>
+      </a>
+      <a href="guide.html#healthcare" class="chapter-item">
+        <div class="chapter-num">06</div>
+        <div>
+          <div style="font-weight:600;color:var(--cream);">Healthcare Automation 101: From Admin Chaos to Order</div>
+          <div style="font-size:.8rem;color:rgba(245,235,232,.45);">Appointment booking, patient follow-ups, billing — automated</div>
+        </div>
+        <span style="margin-left:auto;color:var(--gold);">→</span>
+      </a>
+      <a href="guide.html#plan" class="chapter-item">
+        <div class="chapter-num">07</div>
+        <div>
+          <div style="font-weight:600;color:var(--cream);">Your 5-Day AI Implementation Action Plan</div>
+          <div style="font-size:.8rem;color:rgba(245,235,232,.45);">Day-by-day plan with exact tasks to complete this week</div>
+        </div>
+        <span style="margin-left:auto;color:var(--gold);">→</span>
+      </a>
+      <a href="guide.html#templates" class="chapter-item">
+        <div class="chapter-num">08</div>
+        <div>
+          <div style="font-weight:600;color:var(--cream);">8 Copy-Paste Templates (Emails, WhatsApp, Social Media)</div>
+          <div style="font-size:.8rem;color:rgba(245,235,232,.45);">Ready to use — just fill in your business name and send</div>
+        </div>
+        <span style="margin-left:auto;color:var(--gold);">→</span>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:3rem;" class="reveal">
+      <a href="guide.html" class="btn-gold" style="font-size:1.05rem;padding:1rem 2.5rem;">
+        Start Reading Now — It's Free →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- What Others Say -->
+<section class="section" style="background:rgba(255,255,255,.015);">
+  <div class="container" style="max-width:800px;">
+    <div style="text-align:center;margin-bottom:2.5rem;">
+      <h2 class="section-title reveal">Women Who Read This <em>Guide Are Saying…</em></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;" class="reveal">
+      <div class="glass-card" style="padding:1.75rem;">
+        <div style="color:var(--gold);margin-bottom:.75rem;">★★★★★</div>
+        <p style="font-size:.9rem;color:rgba(245,235,232,.8);font-style:italic;line-height:1.7;">"I read this on a Sunday and by Wednesday I had automated my patient appointment reminders. Saved 3 hours a week immediately!"</p>
+        <div style="margin-top:1rem;font-size:.8rem;color:rgba(245,235,232,.5);">— Nurse & Clinic Owner, Durban</div>
+      </div>
+      <div class="glass-card" style="padding:1.75rem;">
+        <div style="color:var(--gold);margin-bottom:.75rem;">★★★★★</div>
+        <p style="font-size:.9rem;color:rgba(245,235,232,.8);font-style:italic;line-height:1.7;">"The ChatGPT prompts alone are worth it. I'm now generating a week's content in under an hour. This guide is pure gold!"</p>
+        <div style="margin-top:1rem;font-size:.8rem;color:rgba(245,235,232,.5);">— Online Fashion Boutique Owner, Joburg</div>
+      </div>
+      <div class="glass-card" style="padding:1.75rem;">
+        <div style="color:var(--gold);margin-bottom:.75rem;">★★★★★</div>
+        <p style="font-size:.9rem;color:rgba(245,235,232,.8);font-style:italic;line-height:1.7;">"Finally something written FOR South African women. The local context matters and this guide GETS it. Shared it with 6 friends."</p>
+        <div style="margin-top:1rem;font-size:.8rem;color:rgba(245,235,232,.5);">— Healthcare Practitioner, Cape Town</div>
+      </div>
+      <div class="glass-card" style="padding:1.75rem;">
+        <div style="color:var(--gold);margin-bottom:.75rem;">★★★★★</div>
+        <p style="font-size:.9rem;color:rgba(245,235,232,.8);font-style:italic;line-height:1.7;">"I used the 5-day plan and it was exactly what I needed to actually START instead of overthinking. My store launched within a week."</p>
+        <div style="margin-top:1rem;font-size:.8rem;color:rgba(245,235,232,.5);">— New E-commerce Entrepreneur, PE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Email Subscribe ── -->
+<section class="subscribe-bar">
+  <div class="subscribe-bar-inner container">
+    <div>
+      <h3>Drop Your Email — Get Instant Access to the Guide</h3>
+      <p>Enter your email and you'll be taken straight to the full guide. I'll also send you weekly AI and automation tips.</p>
+      <div class="sub-count-badge"><strong data-sub-count>0</strong> subscribers already in</div>
+    </div>
+    <form class="subscribe-inline-form" data-email-form="freebie" data-success-redirect="guide.html" novalidate style="position:relative;">
+      <input type="email" name="email" placeholder="your@email.com" required />
+      <button type="submit">Open the Guide →</button>
+      <span data-feedback style="display:none;font-size:.82rem;color:#4ade80;position:absolute;bottom:-1.75rem;left:0;"></span>
+    </form>
+  </div>
+</section>
+
+<!-- Bottom CTA -->
+<section class="section" style="text-align:center;">
+  <div class="container" style="max-width:600px;">
+    <div style="font-size:2.5rem;margin-bottom:1rem;">🎯</div>
+    <h2 class="section-title reveal">Ready to Go Further?</h2>
+    <p class="section-sub reveal reveal-delay-1" style="margin:1rem auto 2rem;">The guide gives you the map. I give you the guided journey. Book a free discovery call and let's build your automation system together.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;" class="reveal reveal-delay-2">
+      <a href="https://wa.me/27621624345?text=Hi!%20I%20read%20your%20free%20guide%20and%20would%20love%20to%20book%20a%20discovery%20call." class="btn-gold" target="_blank">Book Free Discovery Call</a>
+      <a href="services.html" class="btn-outline">View Services & Pricing →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="font-size:1.4rem;">She Money <em>RSA</em></a>
+      <p>Free resources and world-class coaching for South African women in business.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="guide.html">Read the Full Guide</a></li>
+        <li><a href="services.html">Work With Me</a></li>
+        <li><a href="invoice.html">Invoice Request</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="https://wa.me/27621624345" target="_blank">WhatsApp Me</a></li>
+        <li><a href="mailto:hello@shemoneysa.online">hello@shemoneysa.online</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 She Money RSA. All rights reserved.</div>
+    <div class="status-pulse">Systems online</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/27621624345" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+</body>
+</html>

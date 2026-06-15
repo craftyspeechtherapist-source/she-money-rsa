@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI & E-commerce Starter Kit — She Money RSA</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="assets/main.js" defer></script>
+  <style>
+    .guide-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 3rem;
+      max-width: 1100px; margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+    }
+    .guide-sidebar {
+      position: sticky; top: 5rem;
+      align-self: flex-start;
+      padding: 1.5rem;
+      border-radius: 16px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(196,133,122,.12);
+    }
+    .guide-sidebar h3 {
+      font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold); font-family: 'Plus Jakarta Sans',sans-serif; font-weight:700;
+      margin-bottom: 1.25rem;
+    }
+    .sidebar-nav { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .sidebar-nav a {
+      display: block; padding: .5rem .75rem; border-radius: 8px;
+      color: rgba(245,235,232,.65); font-size: .85rem; text-decoration: none;
+      transition: all .2s;
+    }
+    .sidebar-nav a:hover, .sidebar-nav a.active {
+      background: rgba(196,133,122,.1); color: var(--gold);
+    }
+    .guide-content { min-width: 0; }
+    .chapter {
+      scroll-margin-top: 6rem;
+      padding: 3rem 0;
+      border-bottom: 1px solid rgba(196,133,122,.08);
+    }
+    .chapter:last-child { border-bottom: none; }
+    .chapter-label {
+      display: flex; align-items: center; gap: .75rem;
+      margin-bottom: 1.5rem;
+    }
+    .chapter-num-big {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(196,133,122,.2), rgba(168,104,94,.1));
+      border: 1px solid rgba(196,133,122,.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Plus Jakarta Sans',sans-serif;
+      font-size: .85rem; font-weight: 800; color: var(--gold);
+      flex-shrink: 0;
+    }
+    .chapter-tag {
+      font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(245,235,232,.45); font-weight: 600;
+    }
+    .chapter h2 {
+      font-family: 'Plus Jakarta Sans',sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800;
+      line-height: 1.2; margin-bottom: 1.25rem; color: var(--cream);
+    }
+    .chapter h2 em {
+      font-family: 'Cormorant Garamond',serif; font-style: italic;
+      background: linear-gradient(135deg,var(--gold),var(--rose));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .chapter p {
+      color: rgba(245,235,232,.8); line-height: 1.85; margin-bottom: 1.25rem;
+      font-size: .97rem;
+    }
+    .chapter h3 {
+      font-family: 'Plus Jakarta Sans',sans-serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--cream);
+      margin: 2rem 0 .75rem;
+    }
+    .highlight-box {
+      background: linear-gradient(135deg,rgba(196,133,122,.08),rgba(168,104,94,.04));
+      border: 1px solid rgba(196,133,122,.2);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .highlight-box p { margin-bottom: 0; }
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem; margin: 1.5rem 0;
+    }
+    .tool-card {
+      padding: 1.25rem; border-radius: 12px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(196,133,122,.1);
+    }
+    .tool-name { font-weight: 700; color: var(--cream); margin-bottom: .25rem; font-size: .95rem; }
+    .tool-use { font-size: .8rem; color: rgba(245,235,232,.55); margin-bottom: .5rem; }
+    .tool-badge {
+      display: inline-block; padding: .2rem .6rem; border-radius: 4px;
+      font-size: .7rem; font-weight: 700; letter-spacing: .05em;
+      background: rgba(74,222,128,.12); color: #4ade80;
+    }
+    .tool-badge.paid { background: rgba(196,133,122,.12); color: var(--gold); }
+    .step-list { display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0; }
+    .step-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.25rem;
+      border-radius: 12px;
+      background: rgba(255,255,255,.02);
+      border: 1px solid rgba(196,133,122,.08);
+    }
+    .step-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .step-item h4 { font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 700; margin-bottom: .25rem; font-size: .95rem; }
+    .step-item p { margin: 0; font-size: .87rem; color: rgba(245,235,232,.65); }
+    .template-box {
+      background: rgba(26,8,16,.8);
+      border: 1px solid rgba(196,133,122,.15);
+      border-radius: 12px; padding: 1.5rem;
+      margin: 1rem 0; position: relative;
+    }
+    .template-box pre {
+      white-space: pre-wrap; font-family: 'Inter',sans-serif;
+      font-size: .87rem; color: rgba(245,235,232,.8); line-height: 1.7;
+    }
+    .copy-btn {
+      position: absolute; top: 1rem; right: 1rem;
+      padding: .3rem .75rem; border-radius: 6px;
+      background: rgba(196,133,122,.15); border: 1px solid rgba(196,133,122,.25);
+      color: var(--gold); font-size: .75rem; cursor: pointer;
+      transition: all .2s;
+    }
+    .copy-btn:hover { background: rgba(196,133,122,.25); }
+    .day-card {
+      padding: 1.5rem; border-radius: 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(196,133,122,.1);
+      margin-bottom: 1rem;
+    }
+    .day-header {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+    }
+    .day-badge {
+      padding: .3rem .9rem; border-radius: 100px;
+      background: linear-gradient(135deg,var(--gold),var(--gold-lt));
+      color: var(--dark); font-weight: 800; font-size: .8rem;
+      font-family: 'Plus Jakarta Sans',sans-serif;
+    }
+    .day-title { font-weight: 700; color: var(--cream); }
+    .task-list { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .task-list li {
+      display: flex; gap: .75rem; align-items: flex-start;
+      font-size: .9rem; color: rgba(245,235,232,.75);
+    }
+    .task-list li::before { content: '☐'; color: var(--gold); flex-shrink: 0; }
+    @media (max-width: 768px) {
+      .guide-layout { grid-template-columns: 1fr; }
+      .guide-sidebar { position: static; margin-bottom: 1.5rem; }
+    }
+    .print-btn {
+      position: fixed; bottom: 7rem; right: 2rem; z-index: 800;
+      padding: .65rem 1.25rem; border-radius: 100px;
+      background: rgba(46,16,32,.9); border: 1px solid rgba(196,133,122,.3);
+      color: var(--gold); font-size: .8rem; font-weight: 600; cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all .2s;
+    }
+    .print-btn:hover { background: rgba(196,133,122,.15); }
+    @media print {
+      .navbar, .guide-sidebar, .wa-float, .print-btn, footer { display: none !important; }
+      .guide-layout { grid-template-columns: 1fr; }
+      body { background: white; color: #111; }
+      .chapter h2 { color: #2E1020; }
+      .chapter p { color: #333; }
+    }
+    .welcome-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(196,133,122,.15), rgba(168,104,94,.08));
+      border: 1px solid rgba(196,133,122,.35);
+      border-top: none;
+      padding: 1rem 1.5rem;
+      text-align: center;
+      font-size: .9rem;
+      color: rgba(245,235,232,.9);
+    }
+    .welcome-banner strong { color: var(--gold); }
+    .welcome-banner a { color: var(--gold); text-decoration: underline; }
+  </style>
+  <script>
+    // Show welcome banner if arriving from freebie form
+    if (new URLSearchParams(window.location.search).get('ref') === 'freebie') {
+      document.addEventListener('DOMContentLoaded', () => {
+        const b = document.getElementById('welcome-banner');
+        if (b) b.style.display = 'block';
+      });
+    }
+  </script>
+</head>
+<body class="grid-bg">
+
+<div id="welcome-banner" class="welcome-banner">
+  🎉 <strong>Welcome!</strong> Your free AI & E-commerce Starter Kit is right here — scroll down to start reading. Questions? <a href="https://wa.me/27621624345">Chat with me on WhatsApp</a>.
+</div>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">She Money <em>RSA</em></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="freebie.html">Free Guide</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="https://wa.me/27621624345" class="btn-gold" target="_blank">Book a Call</a>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+
+<!-- Guide Header -->
+<div style="background:linear-gradient(135deg,rgba(46,16,32,.98),rgba(26,8,16,1));padding:8rem 1.5rem 3rem;border-bottom:1px solid rgba(196,133,122,.15);text-align:center;">
+  <div class="hero-badge" style="justify-content:center;margin-bottom:1.25rem;">
+    <span class="dot"></span>
+    Free Guide · 2026 Edition · She Money RSA
+  </div>
+  <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;margin-bottom:.75rem;">
+    AI & E-commerce Starter Kit<br>
+    <span style="font-family:'Cormorant Garamond',serif;font-style:italic;background:linear-gradient(135deg,var(--gold),var(--rose));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">for Women in Business</span>
+  </h1>
+  <p style="color:rgba(245,235,232,.65);max-width:580px;margin:0 auto 2rem;font-size:1.05rem;line-height:1.7;">
+    The practical, no-nonsense guide to using AI and e-commerce to build a business that runs without you. Written specifically for South African women in healthcare and online business.
+  </p>
+  <div style="display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;">
+    <span style="font-size:.85rem;color:rgba(245,235,232,.5);">✓ 7 Chapters</span>
+    <span style="font-size:.85rem;color:rgba(245,235,232,.5);">✓ 12 AI Tool Reviews</span>
+    <span style="font-size:.85rem;color:rgba(245,235,232,.5);">✓ 8 Copy-Paste Templates</span>
+    <span style="font-size:.85rem;color:rgba(245,235,232,.5);">✓ 5-Day Action Plan</span>
+  </div>
+</div>
+
+<div class="guide-layout">
+
+  <!-- Sidebar TOC -->
+  <aside class="guide-sidebar">
+    <h3>Contents</h3>
+    <ul class="sidebar-nav">
+      <li><a href="#intro">01 — Why AI is Non-Negotiable</a></li>
+      <li><a href="#tools">02 — 12 Free AI Tools</a></li>
+      <li><a href="#ecommerce">03 — E-commerce in 7 Days</a></li>
+      <li><a href="#automation">04 — Automation Framework™</a></li>
+      <li><a href="#content">05 — Content That Converts</a></li>
+      <li><a href="#healthcare">06 — Healthcare Automation</a></li>
+      <li><a href="#plan">07 — 5-Day Action Plan</a></li>
+      <li><a href="#templates">08 — 8 Templates</a></li>
+    </ul>
+    <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(196,133,122,.1);">
+      <p style="font-size:.8rem;color:rgba(245,235,232,.45);margin-bottom:1rem;">Want personalised help implementing this?</p>
+      <a href="https://wa.me/27621624345?text=Hi!%20I%20read%20your%20guide%20and%20want%20personalised%20help." class="btn-wa" target="_blank" style="font-size:.85rem;padding:.65rem 1rem;width:100%;justify-content:center;display:flex;">
+        💬 WhatsApp Me
+      </a>
+    </div>
+  </aside>
+
+  <!-- Guide Content -->
+  <main class="guide-content">
+
+    <!-- Chapter 1 -->
+    <div class="chapter" id="intro">
+      <div class="chapter-label">
+        <div class="chapter-num-big">01</div>
+        <div class="chapter-tag">Foundation</div>
+      </div>
+      <h2>Why AI is <em>Non-Negotiable</em> for Women in Business (2026)</h2>
+      <p>Here's a hard truth: while you were busy working IN your business, AI quietly became the biggest business leveller since the internet. The women who are winning right now aren't working harder — they're working smarter, with tools that do the thinking for them.</p>
+      <p>In South Africa, the gap is growing fast. Businesses using AI automation are reducing operational costs by 30–50% and increasing revenue by 2–3× within 12 months. And the best part? Most of the best tools are free.</p>
+      <div class="highlight-box">
+        <p><strong style="color:var(--gold);">The She Money Insight:</strong> You don't need to understand how AI works. You need to understand what it can do FOR your business. That's what this guide is about — practical application, not tech theory.</p>
+      </div>
+      <h3>The 4 Business Areas AI Can Transform Right Now</h3>
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-icon">✍️</div>
+          <div><h4>Content & Marketing</h4><p>AI can write your social media posts, emails, website copy, product descriptions, and even your entire content calendar — in minutes, in your voice.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-icon">🤝</div>
+          <div><h4>Customer Communication</h4><p>Automated WhatsApp replies, email sequences, booking confirmations, and follow-ups — all handled while you sleep.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-icon">📊</div>
+          <div><h4>Data & Insights</h4><p>AI tools can analyse your sales data, customer behaviour, and market trends to tell you exactly what to focus on next.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-icon">⚙️</div>
+          <div><h4>Operations & Admin</h4><p>Invoice generation, appointment scheduling, inventory tracking, and staff management — automated and error-free.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 2 -->
+    <div class="chapter" id="tools">
+      <div class="chapter-label">
+        <div class="chapter-num-big">02</div>
+        <div class="chapter-tag">Tools</div>
+      </div>
+      <h2>12 AI Tools That Will <em>Transform Your Business</em></h2>
+      <p>I've personally tested over 60 AI tools. These 12 are the ones I recommend to every client — chosen for ease of use, SA internet speeds, and real business impact.</p>
+      <div class="tool-grid">
+        <div class="tool-card">
+          <div class="tool-name">ChatGPT</div>
+          <div class="tool-use">Content, emails, strategy, customer service scripts</div>
+          <span class="tool-badge">Free tier</span>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Canva AI</div>
+          <div class="tool-use">Social media graphics, logos, presentations, flyers</div>
+          <span class="tool-badge">Free tier</span>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Make.com</div>
+          <div class="tool-use">Connect your apps & automate workflows without code</div>
+          <span class="tool-badge">Free tier</span>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Tidio</div>
+          <div class="tool-use">AI chatbot for your website — answers FAQs 24/7</div>
+          <span class="tool-badge">Free tier</span>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Mailchimp</div>
+          <div class="tool-use">Email automation, newsletters, abandoned cart recovery</div>
+          <span class="tool-badge">Free tier</span>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Notion AI</div>
+          <div class="tool-use">Business planning, SOPs, meeting notes, content calendar</div>
+          <span class="tool-badge">Free tier</span>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Buffer</div>
+          <div class="tool-use">Schedule social media posts across all platforms</div>
+          <span class="tool-badge">Free tier</span>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Calendly</div>
+          <div class="tool-use">Automated appointment booking — no back and forth</div>
+          <span class="tool-badge">Free tier</span>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Google Analytics</div>
+          <div class="tool-use">Understand who visits your site and what they do</div>
+          <span class="tool-badge">Free</span>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Typeform</div>
+          <div class="tool-use">Smart intake forms, surveys, client onboarding</div>
+          <span class="tool-badge">Free tier</span>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Loom</div>
+          <div class="tool-use">Record video explanations for clients and staff</div>
+          <span class="tool-badge">Free tier</span>
+        </div>
+        <div class="tool-card">
+          <div class="tool-name">Zapier</div>
+          <div class="tool-use">Automate repetitive tasks between your apps</div>
+          <span class="tool-badge paid">Freemium</span>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <p><strong style="color:var(--gold);">Start here:</strong> Create free accounts on ChatGPT + Canva + Calendly first. These three alone will save you 5+ hours per week and cost you nothing.</p>
+      </div>
+    </div>
+
+    <!-- Chapter 3 -->
+    <div class="chapter" id="ecommerce">
+      <div class="chapter-label">
+        <div class="chapter-num-big">03</div>
+        <div class="chapter-tag">E-commerce</div>
+      </div>
+      <h2>Start Selling Online in <em>7 Days</em></h2>
+      <p>You don't need a huge budget to start an e-commerce business. You need a clear offer, a simple store, and a way to get paid. Here's the fastest path from idea to first sale.</p>
+      <h3>Choose Your Platform (Day 1)</h3>
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-icon">🏬</div>
+          <div><h4>Shopify — Best for physical products</h4><p>R250/month. Most powerful e-commerce platform. Ideal if you plan to scale and want professional checkout, inventory management, and integrations.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-icon">📱</div>
+          <div><h4>Instagram/Facebook Shop — Best to start for free</h4><p>Free. Perfect if you already have an Instagram following. Set up a shop directly on your profile — no website needed to start.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-icon">🛍️</div>
+          <div><h4>Takealot — Best for reaching SA buyers</h4><p>Commission-based. Instant access to millions of South African shoppers. Ideal for established products with clear margins.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-icon">🌐</div>
+          <div><h4>WooCommerce (WordPress) — Best for control</h4><p>Free plugin, pay for hosting (~R80/month). Full control over your store. Best if you're tech-comfortable or have a developer.</p></div>
+        </div>
+      </div>
+      <h3>Your 7-Day Launch Plan</h3>
+      <p><strong style="color:var(--gold);">Day 1:</strong> Choose your platform and create your account. Upload your logo (use Canva — free).</p>
+      <p><strong style="color:var(--gold);">Day 2:</strong> Add your first 3–5 products with AI-written descriptions (use ChatGPT prompt in Chapter 8).</p>
+      <p><strong style="color:var(--gold);">Day 3:</strong> Set up payment — PayFast (SA), PayPal, or Yoco card reader.</p>
+      <p><strong style="color:var(--gold);">Day 4:</strong> Write your About page and Shipping/Returns policy (ChatGPT can draft these).</p>
+      <p><strong style="color:var(--gold);">Day 5:</strong> Set up your first automated email (welcome email when someone buys — use Mailchimp free).</p>
+      <p><strong style="color:var(--gold);">Day 6:</strong> Create 3 social media posts using Canva. Schedule them for the next week in Buffer.</p>
+      <p><strong style="color:var(--gold);">Day 7:</strong> Launch! Tell your WhatsApp contacts. Post on Instagram/Facebook. Send your first sale email.</p>
+    </div>
+
+    <!-- Chapter 4 -->
+    <div class="chapter" id="automation">
+      <div class="chapter-label">
+        <div class="chapter-num-big">04</div>
+        <div class="chapter-tag">Framework</div>
+      </div>
+      <h2>The She Money <em>Automation Framework™</em></h2>
+      <p>This is the framework I use with every client. In 5 steps, you'll identify what to automate first and how to implement it without overwhelm.</p>
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-icon">🔍</div>
+          <div><h4>Step 1: Audit Your Time (30 minutes)</h4><p>Write down everything you did in the last 3 days. Highlight tasks you do repeatedly. These are your automation targets.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-icon">📌</div>
+          <div><h4>Step 2: Prioritise by Impact</h4><p>Score each repetitive task: How often? (daily=3, weekly=2, monthly=1) × How long? (1hr=3, 30min=2, 10min=1). Automate highest scores first.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-icon">🛠️</div>
+          <div><h4>Step 3: Match Tool to Task</h4><p>Use the tool list in Chapter 2. Most common: Calendly for bookings, Mailchimp for emails, Make.com for connecting apps, Canva for graphics.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-icon">⚡</div>
+          <div><h4>Step 4: Implement One at a Time</h4><p>Do NOT try to automate everything at once. Pick your #1 priority. Set it up. Test it. Only then move to #2. This takes 2–4 weeks total.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-icon">📈</div>
+          <div><h4>Step 5: Measure & Optimise Monthly</h4><p>Each month, check: Did this automation save me time? Are customers getting a better experience? What's my ROI? Adjust accordingly.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 5 -->
+    <div class="chapter" id="content">
+      <div class="chapter-label">
+        <div class="chapter-num-big">05</div>
+        <div class="chapter-tag">Marketing</div>
+      </div>
+      <h2>Content That <em>Converts</em>: Using AI to Attract Premium Clients</h2>
+      <p>The biggest mistake women make with content is posting without a strategy. Here's how to use AI to create content that attracts the right clients — consistently, without burnout.</p>
+      <h3>The 3-Type Content Formula</h3>
+      <p>Every week, post these 3 types of content in rotation:</p>
+      <div class="step-list">
+        <div class="step-item"><div class="step-icon">🎓</div><div><h4>Educate (40%)</h4><p>Teach your audience something useful. Position yourself as the expert. Example: "3 AI tools every healthcare practice should use in 2026."</p></div></div>
+        <div class="step-item"><div class="step-icon">❤️</div><div><h4>Engage (40%)</h4><p>Ask questions, share behind-the-scenes, tell your story. People buy from people they like and trust.</p></div></div>
+        <div class="step-item"><div class="step-icon">💰</div><div><h4>Sell (20%)</h4><p>Promote your services directly. Share client results, offer limited spots, announce new packages.</p></div></div>
+      </div>
+      <h3>ChatGPT Prompt for 30 Days of Content</h3>
+      <div class="template-box">
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
+        <pre>You are a content strategist for [YOUR BUSINESS NAME], a South African business that helps [TARGET AUDIENCE] with [YOUR SERVICE].
+
+Create a 30-day social media content calendar with:
+- 12 educational posts (tips, how-tos, facts)
+- 12 engagement posts (questions, polls, behind-the-scenes)
+- 6 promotional posts (service spotlight, client wins, calls to action)
+
+Each post should:
+- Be written in a warm, confident, expert tone
+- Be suitable for Instagram and Facebook
+- Include 3–5 relevant South African hashtags
+- Be between 80–150 words
+
+Format as a numbered list with DATE | TYPE | CAPTION | HASHTAGS</pre>
+      </div>
+    </div>
+
+    <!-- Chapter 6 -->
+    <div class="chapter" id="healthcare">
+      <div class="chapter-label">
+        <div class="chapter-num-big">06</div>
+        <div class="chapter-tag">Healthcare</div>
+      </div>
+      <h2>Healthcare Automation: <em>From Chaos to Order</em></h2>
+      <p>Running a healthcare practice involves enormous amounts of admin. These are the 5 automations every healthcare business should have — and they're all possible with free or low-cost tools.</p>
+      <div class="step-list">
+        <div class="step-item"><div class="step-icon">📅</div><div><h4>1. Automated Appointment Booking</h4><p>Use Calendly (free) to let patients book directly into your calendar. Integrates with Google Calendar. Patients get automatic confirmation and reminders — reducing no-shows by up to 60%.</p></div></div>
+        <div class="step-item"><div class="step-icon">📲</div><div><h4>2. WhatsApp Appointment Reminders</h4><p>Use WaliChat or Twilio to send automated WhatsApp reminders 24hrs and 2hrs before appointments. Patients love the convenience — and it's far more effective than email.</p></div></div>
+        <div class="step-item"><div class="step-icon">📋</div><div><h4>3. Digital Patient Intake Forms</h4><p>Use Typeform or Google Forms to collect patient information before appointments. Automatically stored — no paper files, no manual data entry.</p></div></div>
+        <div class="step-item"><div class="step-icon">🧾</div><div><h4>4. Automated Invoicing & Payments</h4><p>Use Yoco, PayFast, or SimplePay to generate and send invoices automatically. Patients can pay online before their appointment — no awkward money conversations.</p></div></div>
+        <div class="step-item"><div class="step-icon">💌</div><div><h4>5. Post-Appointment Follow-Up</h4><p>Automated email or WhatsApp sequence: thank you + next booking reminder + request for review. All set up once in Mailchimp or Make.com. Runs forever.</p></div></div>
+      </div>
+    </div>
+
+    <!-- Chapter 7 -->
+    <div class="chapter" id="plan">
+      <div class="chapter-label">
+        <div class="chapter-num-big">07</div>
+        <div class="chapter-tag">Action Plan</div>
+      </div>
+      <h2>Your <em>5-Day</em> AI Implementation Action Plan</h2>
+      <p>Stop planning. Start doing. Here's exactly what to do each day this week to start seeing real change in your business.</p>
+      <div class="day-card">
+        <div class="day-header"><div class="day-badge">Day 1</div><div class="day-title">Set Up Your Foundation</div></div>
+        <ul class="task-list">
+          <li>Create a free ChatGPT account (chat.openai.com)</li>
+          <li>Create a free Canva account and upload your logo</li>
+          <li>Create a free Calendly account and connect your Google Calendar</li>
+          <li>Write your first ChatGPT prompt: "Write a 3-sentence bio for my business [describe your business]"</li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-header"><div class="day-badge">Day 2</div><div class="day-title">Automate Your Appointments</div></div>
+        <ul class="task-list">
+          <li>Set your available hours in Calendly</li>
+          <li>Enable automatic email confirmations & reminders</li>
+          <li>Add your Calendly link to your Instagram bio and WhatsApp status</li>
+          <li>Test it — book a fake appointment to see what your client sees</li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-header"><div class="day-badge">Day 3</div><div class="day-title">Create 2 Weeks of Content</div></div>
+        <ul class="task-list">
+          <li>Use the ChatGPT prompt from Chapter 5 to generate 14 posts</li>
+          <li>Design matching graphics in Canva using a branded template</li>
+          <li>Create a free Buffer account and schedule your posts</li>
+          <li>Write your Instagram bio using AI: "You are a copywriter. Write a compelling 3-line Instagram bio for [your business]."</li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-header"><div class="day-badge">Day 4</div><div class="day-title">Set Up Email Automation</div></div>
+        <ul class="task-list">
+          <li>Create a free Mailchimp account</li>
+          <li>Write a welcome email using ChatGPT (see template in Chapter 8)</li>
+          <li>Set up an automated welcome sequence (triggered when someone signs up)</li>
+          <li>Add a "Join my list" link to your website/Instagram/WhatsApp</li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-header"><div class="day-badge">Day 5</div><div class="day-title">Review, Refine & Celebrate</div></div>
+        <ul class="task-list">
+          <li>Check that all automations are working correctly</li>
+          <li>Send your booking link to 5 current or potential clients</li>
+          <li>Post your first piece of AI-assisted content</li>
+          <li>Message me on WhatsApp with what you've accomplished 🎉</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chapter 8 -->
+    <div class="chapter" id="templates">
+      <div class="chapter-label">
+        <div class="chapter-num-big">08</div>
+        <div class="chapter-tag">Templates</div>
+      </div>
+      <h2>8 Copy-Paste <em>Templates</em></h2>
+      <p>These are battle-tested templates my clients use daily. Copy, personalise with your details, and send.</p>
+
+      <h3>1. Welcome Email (New Client)</h3>
+      <div class="template-box">
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
+        <pre>Subject: Welcome to [Business Name] — here's what happens next 🌟
+
+Hi [First Name],
+
+Welcome to the [Business Name] family! I'm so excited to be part of your journey.
+
+Here's what you can expect from us:
+✓ [Service/benefit 1]
+✓ [Service/benefit 2]
+✓ [Service/benefit 3]
+
+Your next step is to [clear call to action — e.g., "book your first session using the link below"].
+
+👉 [Link/button]
+
+If you have any questions, reply to this email or WhatsApp me at +27 62 162 4345.
+
+Can't wait to get started!
+
+Warmly,
+[Your Name]
+[Business Name]</pre>
+      </div>
+
+      <h3>2. Appointment Reminder (WhatsApp)</h3>
+      <div class="template-box">
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
+        <pre>Hi [Name]! 👋
+
+This is a reminder that your appointment with [Business Name] is tomorrow:
+
+📅 Date: [Date]
+⏰ Time: [Time]
+📍 Location/Link: [Location or Zoom link]
+
+Please arrive 5 minutes early. If you need to reschedule, reply to this message or click: [reschedule link]
+
+See you soon! 🌟
+[Your Name]</pre>
+      </div>
+
+      <h3>3. Follow-Up After First Session</h3>
+      <div class="template-box">
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
+        <pre>Subject: Your action steps from today's session 📋
+
+Hi [Name],
+
+It was so great working with you today! Here's a summary of what we covered and your action steps for the next week:
+
+What we discussed:
+• [Key point 1]
+• [Key point 2]
+
+Your action steps:
+☐ [Action 1] — by [date]
+☐ [Action 2] — by [date]
+☐ [Action 3] — by [date]
+
+Your next session is booked for [date]. Looking forward to seeing your progress!
+
+Any questions? WhatsApp me anytime: +27 62 162 4345
+
+Proudly cheering you on,
+[Your Name]</pre>
+      </div>
+
+      <h3>4. Product Description (E-commerce — use ChatGPT)</h3>
+      <div class="template-box">
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
+        <pre>ChatGPT Prompt:
+Write a compelling product description for [PRODUCT NAME] for a South African e-commerce store.
+
+Details:
+- Product: [describe it]
+- Target buyer: [who is she?]
+- Key benefits: [list 3 benefits]
+- Price: R[price]
+- Tone: [warm/professional/playful]
+
+Include: a hook sentence, 3 bullet points of benefits, and a call to action.
+Keep it under 120 words.</pre>
+      </div>
+
+      <h3>5. Enquiry Response (WhatsApp)</h3>
+      <div class="template-box">
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
+        <pre>Hi [Name]! 🌟 Thank you for reaching out to [Business Name].
+
+I'd love to help you with [service/product they asked about].
+
+Here's a quick overview:
+✓ What's included: [brief description]
+✓ Investment: R[price]
+✓ Timeline: [how long it takes]
+
+To get started, you can:
+👉 Book a free 30-min call: [Calendly link]
+👉 Or reply here with any questions
+
+I have [X] spots available this month, so let me know if you'd like to grab one!
+
+Looking forward to chatting 😊
+[Your Name]</pre>
+      </div>
+
+      <h3>6. Review Request (Post-Service)</h3>
+      <div class="template-box">
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
+        <pre>Hi [Name] 💛
+
+I'm so glad we got to work together! I'd be really grateful if you could take 2 minutes to share your experience.
+
+Your review helps other women find the support they need, and it genuinely means the world to me.
+
+⭐ Leave a Google Review: [link]
+⭐ Or copy-paste your feedback here and I'll post it (with your permission)
+
+Thank you so much!
+[Your Name]
+She Money RSA</pre>
+      </div>
+
+      <h3>7. Social Media Caption Formula</h3>
+      <div class="template-box">
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
+        <pre>[HOOK — surprising statement or question]
+
+[2–3 lines expanding on the topic]
+
+Here's what I've learned: [insight or tip]
+
+[Call to action: "Save this, share with a friend, or drop a 🔥 if this resonated"]
+
+#SheMoney #WomenInBusiness #SAEntrepreneur #BlackWomenInBusiness #BusinessAutomation #EcommerceZA #WomenWhoHustle</pre>
+      </div>
+
+      <h3>8. Invoice Follow-Up (Polite)</h3>
+      <div class="template-box">
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
+        <pre>Subject: Friendly reminder — Invoice #[NUMBER] due [DATE]
+
+Hi [Name],
+
+I hope you're well! Just a friendly reminder that Invoice #[NUMBER] for R[amount] was due on [date].
+
+If you've already made payment, please disregard this message and thank you!
+
+If not, you can settle via:
+🏦 EFT: [bank details]
+💳 PayFast: [link]
+📱 PayShap: [number]
+
+Please send proof of payment to hello@shemoneysa.online once done.
+
+Any questions? Reply here or WhatsApp me.
+
+Thank you!
+[Your Name]</pre>
+      </div>
+
+      <div style="margin-top:3rem;padding:2rem;border-radius:16px;background:linear-gradient(135deg,rgba(196,133,122,.1),rgba(168,104,94,.05));border:1px solid rgba(196,133,122,.25);text-align:center;">
+        <h3 style="margin-top:0;">Want personalised templates for YOUR business?</h3>
+        <p style="color:rgba(245,235,232,.7);margin-bottom:1.5rem;">In a 1-on-1 session, I'll create a complete set of custom templates, email sequences, and content scripts tailored to your exact niche and clients.</p>
+        <a href="https://wa.me/27621624345?text=Hi!%20I%20read%20your%20guide%20and%20want%20personalised%20templates%20for%20my%20business." class="btn-gold" target="_blank">Book a Session — From R1,200</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="font-size:1.4rem;">She Money <em>RSA</em></a>
+      <p>Free resources for South African women in business.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="freebie.html">Freebie Landing</a></li>
+        <li><a href="invoice.html">Invoice Tool</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="https://wa.me/27621624345" target="_blank">WhatsApp</a></li>
+        <li><a href="mailto:hello@shemoneysa.online">Email</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 She Money RSA. All rights reserved.</div>
+    <div class="status-pulse">Guide updated June 2026</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/27621624345" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// Sidebar active tracking
+const chapters = document.querySelectorAll('.chapter');
+const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      sidebarLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+chapters.forEach(c => observer.observe(c));
+</script>
+</body>
+</html>
